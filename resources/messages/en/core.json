@@ -1,0 +1,440 @@
+{
+  "common": {
+    "shared": {
+      "removal_target_is_already_absent": "Nothing to remove — that target is already gone."
+    }
+  },
+  "diagnostic": {
+    "group": {
+      "arg0_independent_errors": "Found @ARG0@ separate errors.",
+      "fix_the_listed_inputs_and_retry": "Fix the items listed above and run the command again."
+    },
+    "io": {
+      "check_the_path_permissions_and_available_disk": "Check that the file exists, nothing else has it locked, and you have permission and free disk space."
+    }
+  },
+  "generated": {
+    "error": {
+      "keep_stable_generated_block_owners_and_preserve": "Keep each generator's block owner IDs stable and leave other mods' generated blocks alone."
+    },
+    "markers": {
+      "a_generated_block_needs_a_nonempty_single": "A generated block needs a single-line owner ID (cannot be empty)."
+    },
+    "merge": {
+      "a_generated_region_insertion_overlaps_another_contributor": "A generated block was inserted right on top of another mod's text edit.",
+      "contributors_change_the_same_generated_block_id": "Two contributors both edited the same generated block '@ID@'.",
+      "generated_region_edits_overlap": "Generated block edits overlap each other.",
+      "output_changes_generated_block_id_owned_by": "This output modified generated block '@ID@', which belongs to another contributor."
+    },
+    "regions": {
+      "generated_block_end_has_no_matching_start": "Found a generated-block end marker with no matching start marker.",
+      "generated_block_ids_must_be_unique_and": "Generated block IDs must be unique and cannot be nested inside each other.",
+      "generated_block_markers_name_different_owners": "Generated block start and end markers name different owners.",
+      "generated_block_start_has_no_matching_end": "Found a generated-block start marker with no matching end marker."
+    },
+    "render": {
+      "a_generated_block_source_path_must_be": "A generated block's source path must fit on a single line."
+    },
+    "upsert": {
+      "the_supplied_block_must_declare_exactly_its": "The supplied generated block must declare the exact owner it was asked for."
+    }
+  },
+  "ndf": {
+    "document": {
+      "insert": {
+        "a_top_level_addition_must_contain_a": "A top-level addition must contain an NDF declaration (like Name is Type(...))."
+      },
+      "named": {
+        "block_name_was_not_found": "Could not find block `@NAME@`.",
+        "several_blocks_use_the_name_name": "More than one block is named `@NAME@`."
+      },
+      "reference": {
+        "block_index_index_was_not_found": "Block index @INDEX@ does not exist in this file.",
+        "type_type_name_matches_several_blocks": "Type `@TYPE_NAME@` matches several blocks.",
+        "type_type_name_was_not_found": "Could not find any block of type `@TYPE_NAME@`."
+      },
+      "replace": {
+        "a_block_edit_produced_several_top_level": "A block edit turned one declaration into several top-level declarations."
+      },
+      "select": {
+        "block_index_is_out_of_range": "Block index is out of range.",
+        "block_index_was_not_found": "That block index does not exist.",
+        "no_object_matches_the_selector": "No game object matched that selector.",
+        "several_objects_match_the_selector": "More than one game object matched that selector.",
+        "unsupported_object_selector": "That object selector shape is not supported."
+      }
+    },
+    "lexer": {
+      "next_token": {
+        "close_the_comment_with": "Close the block comment with */.",
+        "close_the_string_with_the_same_quote": "Close the string with the matching quote character.",
+        "invalid_source_offset": "Invalid byte offset inside NDF source.",
+        "unclosed_block_comment": "Block comment starts with /* but never ends.",
+        "unclosed_string": "String starts with a quote and never closes.",
+        "use_a_utf_8_byte_boundary_within": "Use a valid character boundary inside the source text."
+      }
+    },
+    "operation": {
+      "expand": {
+        "expand_one": {
+          "foreach_binding_is_not_an_expression_identifier": "forEach 'as' must be a plain variable name (letters, digits, underscores).",
+          "foreach_must_resolve_to_a_list": "forEach needs a list to loop over.",
+          "foreach_nesting_exceeds_the_limit": "forEach loops are nested too deeply.",
+          "foreach_requires_a_nonempty_do_list": "forEach needs a 'do' list with at least one operation.",
+          "foreach_requires_as": "forEach needs an 'as' variable name.",
+          "unknown_foreach_property": "Unknown key inside forEach.",
+          "variables_must_be_an_object": "variables must be a key-value section."
+        },
+        "new": {
+          "check_whether_this_operation_is_still_needed": "Check if a game update changed this target, or if the rule is still needed."
+        }
+      },
+      "mod": {
+        "check_position": {
+          "before_after_positions_require_a_nonempty_anchor": "before/after positioning needs a target name or anchor text (cannot be empty)."
+        },
+        "check_selector": {
+          "unsupported_selector_shape": "That selector format is not supported."
+        },
+        "from_value": {
+          "allownochange_needs_a_nonempty_reason_up_to": "allowNoChange needs a short reason explaining why skipping is intentional (max 1024 bytes).",
+          "bulk_edits_require_exactly_one_compatible_target": "Each bulk edit needs one target (field or list) and one matching action (set, multiply, addEntry, removeEntry, etc.).",
+          "bulk_list_insertion_position_must_be_start": "Bulk list insertion position must be 'start' or 'end'.",
+          "bulk_requires_conditions_edits_and_an_all": "bulk needs match ('all' or 'any'), conditions, and edits.",
+          "bulk_target_names_and_removed_entries_must": "Bulk target names and removed entries cannot be empty.",
+          "copy_requires_an_object_selector_and_destination": "copy needs an object selector and destination.name.",
+          "field_add_does_not_support_position_or": "Adding a field does not take position or leadingComment.",
+          "field_modify_requires_value_object_modify_requires": "Field modify needs 'value'; object modify needs 'changes'.",
+          "invalid_bulk_condition_subject_action_field_or": "Invalid bulk condition — check target, field, is, and value.",
+          "remove_requires_an_object_or_field_selector": "remove needs an object or field selector (and field removal has no leadingComment).",
+          "top_level_add_takes_no_selector": "Top-level add creates a new block, so it does not take a selector."
+        },
+        "invalid": {
+          "use_a_supported_operation_shape_from_docs": "Check the supported operation examples in docs/references/ndf-patches.md."
+        }
+      }
+    },
+    "parser": {
+      "atom": {
+        "expected_an_ndf_value": "Expected a value here in the NDF file.",
+        "supply_a_number_string_reference_object_or": "Put a number, quoted text, reference, object, or list here — check for a missing value or extra comma right before it."
+      },
+      "document": {
+        "expected_a_named_ndf_declaration": "Expected a named NDF declaration here.",
+        "write_name_is_value_for_each_top": "Write 'Name is Type(...)' for top-level blocks (standalone values only work when they are the entire snippet)."
+      },
+      "enter": {
+        "ndf_expressions_are_nested_too_deeply": "NDF expression is nested too deeply.",
+        "split_deeply_nested_expressions_into_named_definitions": "Break deeply nested expressions into separate named blocks."
+      },
+      "expect": {
+        "close_collection": "Close this list with its matching bracket.",
+        "close_meta": "Close the metadata block with ).",
+        "close_object": "Close this object with ) before closing its surrounding list.",
+        "close_template_params": "Close the template parameter list with ].",
+        "close_template_ref": "Close the template parameter reference with >.",
+        "close_tuple": "Close this expression or tuple with ).",
+        "close_type_attrs": "Close the type attributes with ].",
+        "close_type_params": "Close the type parameters with >.",
+        "comma_separator": "Put a comma between entries (one trailing comma at the end is fine).",
+        "expected_text": "Expected `@TEXT@` here.",
+        "meta_body": "Put the object body (...) right after its metadata.",
+        "open_meta": "Open the metadata block with (.",
+        "open_template_params": "Open the template parameter list with [.",
+        "template_is": "Put 'is' between the template parameters and its body.",
+        "ternary_colon": "Separate the true and false branches with :."
+      },
+      "identifier": {
+        "expected_an_ndf_name": "Expected an NDF name here.",
+        "supply_a_member_declaration_or_parameter_name": "Write a field, block, or parameter name."
+      },
+      "member": {
+        "expected_for_a_member_or_is_for": "Expected '=' for a field or 'is' for a declaration.",
+        "write_member_value_or_name_is_type": "Write 'Field = Value' or 'Name is Type(...)'."
+      }
+    },
+    "patch": {
+      "bulk": {
+        "bulk": {
+          "bulk_condition_alternative_value_matched_nothing": "Bulk condition value `@VALUE@` matched nothing.",
+          "bulk_edit_arg0_already_holds_the_requested": "Bulk edit #@ARG0@ already had that exact value.",
+          "bulk_edit_arg0_found_no_values_in": "Bulk edit #@ARG0@ found no matching fields in the matched blocks.",
+          "bulk_edit_arg0_reached_count_values_but": "Bulk edit #@ARG0@ matched @COUNT@ values, but expects at least @ARG2@.",
+          "bulk_matched_matched_blocks_blocks_but_requires": "Bulk rule matched @MATCHED_BLOCKS@ blocks, but expects at least @MIN_BLOCKS@.",
+          "recursive_bulk_conditions_matched_overlapping_parent_and": "Recursive bulk matched both a parent object and one of its children at the same time."
+        }
+      },
+      "editing": {
+        "conflict": {
+          "keep_one_owner_or_explicitly_order_compatible": "Let one patch own this target, or declare a dependency/priority order so they layer cleanly."
+        },
+        "insert_collection": {
+          "addition_needs_an_entry": "A list addition needs at least one item.",
+          "anchor_matches_several_entries": "Anchor '@ANCHOR@' matched several list items — make it more specific so it matches one.",
+          "anchor_was_not_found": "Could not find anchor '@ANCHOR@' in that list. Check the list path and spelling.",
+          "some_entries_already_exist": "Some items you tried to add are already in the list — add only the missing ones.",
+          "the_target_is_not_a_collection": "That target is not a list.",
+          "the_target_must_be_a_collection_rather": "Select the list field itself, not the object wrapping it."
+        },
+        "insert_field": {
+          "the_selected_value_has_no_object_body": "The selected value has no object body (...) to add a field into."
+        },
+        "replace_field_with_marker": {
+          "field_ownership_comments_need_their_own_line": "Field comments need their own line; use an object modify for a field sharing its header line."
+        },
+        "selection": {
+          "a_field_selector_needs_a_field_or": "A field selector needs a field name or list item after the object name.",
+          "field_last_matches_several_members": "Field `@LAST@` matched more than one member.",
+          "field_last_was_not_found": "Could not find field `@LAST@`."
+        },
+        "splice": {
+          "edits_overlap_or_split_an_invalid_source": "Two edits in this operation overlapped — split dependent changes into separate operations."
+        }
+      },
+      "mod": {
+        "apply_operation_inner": {
+          "a_new_block_cannot_be_its_own": "A new block cannot use itself as its position anchor.",
+          "addition_repeats_block_name": "This addition defines '@NAME@' more than once.",
+          "all_added_blocks_already_exist_unchanged": "Every block in this addition is already there unchanged.",
+          "block_name_already_contains_different_content": "Block '@NAME@' already exists with different content.",
+          "copy_destination_arg0_already_contains_different_data": "Copy target `@ARG0@` already exists with different content.",
+          "copy_destination_arg0_already_exists_unchanged": "Copy target `@ARG0@` already exists unchanged.",
+          "copy_needs_a_named_object": "copy only works on a named object.",
+          "field_add_needs_a_field_path_after": "Field add needs a field path after the object name (like ObjectName.FieldName).",
+          "field_name_already_holds_the_requested_value": "Field `@NAME@` already has that value.",
+          "field_path_already_exists_unchanged": "Field `@PATH@` is already there unchanged.",
+          "field_path_already_exists_with_different_content": "Field `@PATH@` already exists with a different value.",
+          "modify_a_field_inside_the_collection_entry": "Edit a field inside the list item, or use a bulk setEntry edit.",
+          "path_already_holds_the_requested_value": "`@PATH@` already has that value.",
+          "some_declarations_in_this_addition_already_exist": "Some blocks in this addition already exist — split them into separate operations.",
+          "the_collection_at_path_already_contains_this": "The list at @PATH@ already has that item.",
+          "the_missing_field_needs_an_object_parent": "To add a missing field, its parent must be an object.",
+          "top_level_add_requires_a_declaration": "Top-level add needs a full declaration (like Name is Type(...))."
+        },
+        "apply_operation": {
+          "intentional_compatibility_operation_retain_its_condition": "Intentional compatibility fallback — safe to keep."
+        },
+        "apply": {
+          "the_target_applied_successfully_and_changed_no": "Patch ran fine, though the file stayed identical."
+        }
+      }
+    },
+    "read": {
+      "mod": {
+        "entries": {
+          "list_entries_need_commas": "List items must be separated by commas."
+        },
+        "matching_end": {
+          "expected_an_opening_delimiter": "Expected an opening bracket or parenthesis here.",
+          "mismatched_ndf_delimiter": "Closing bracket doesn't match the opening one.",
+          "unclosed_ndf_delimiter": "Opened a bracket or parenthesis and never closed it."
+        },
+        "path_segments": {
+          "field_part_matches_several_members": "Field `@PART@` matched more than one member.",
+          "field_part_was_not_found": "Could not find field `@PART@`."
+        },
+        "select_block": {
+          "top_level_block_index_index_was_not": "Top-level block index @INDEX@ does not exist.",
+          "top_level_block_reference_was_not_found": "Could not find top-level block `@REFERENCE@`.",
+          "top_level_selector_reference_matches_several_blocks": "Selector `@REFERENCE@` matched several top-level blocks."
+        },
+        "select_entry": {
+          "expected_one_predicate_value": "List filter needs a single NDF value on the right side.",
+          "invalid_type_occurrence_index": "Invalid #N occurrence number in list selector.",
+          "list_entry_index_was_not_found": "List item @INDEX@ does not exist.",
+          "list_selector_must_be_enclosed_in_brackets": "Wrap list selectors in square brackets like [TypeName] or [0].",
+          "list_selector_segment_matched_nothing": "List selector `@SEGMENT@` matched nothing.",
+          "list_selector_segment_matches_several_entries_use": "List selector `@SEGMENT@` matched several items — narrow it with #0, #1, or a field check.",
+          "list_type_occurrence_index_was_not_found": "Occurrence #@INDEX@ does not exist in this list.",
+          "unbalanced_entry_selector": "Mismatched brackets inside list selector."
+        },
+        "selector": {
+          "use_find_to_check_the_object_field": "Run 'find' to check the exact object name, type, field, and file in current WARNO data."
+        },
+        "split_path": {
+          "empty_selector_path_segment": "Empty segment in selector path (check for '..' or a trailing dot).",
+          "selector_path_is_empty": "Selector path is empty.",
+          "unbalanced_selector_brackets": "Mismatched [ ] brackets in selector path.",
+          "unclosed_selector_brackets_or_string": "Unclosed [ bracket or quote in selector path."
+        }
+      }
+    },
+    "values": {
+      "format_value": {
+        "join_structured_parts_into_an_ndf_string": "Turn structured values into an NDF string before passing to $raw.",
+        "raw_requires_text_a_number_or_a": "$raw only accepts text, numbers, or true/false.",
+        "string_requires_text": "$string requires text.",
+        "supply_a_string_value": "Pass a text value here."
+      }
+    }
+  },
+  "paths": {
+    "mod": {
+      "assert_no_links": {
+        "path_escapes_its_owning_folder": "Path points outside its allowed folder.",
+        "symlinks_and_junctions_are_not_allowed_here": "Symlinks and junctions are blocked here for safety.",
+        "unsafe_path_component": "Unsafe path segment (like '..')."
+      },
+      "canonical_missing": {
+        "a_folder_moved_while_its_path_was": "A folder moved while YMB was inspecting it.",
+        "no_accessible_parent_folder": "Could not reach any parent folder for this path.",
+        "retry_after_other_commands_finish_using_this": "Wait for other programs to finish touching this folder and try again."
+      },
+      "game_relative": {
+        "targets_must_be_files_below_gamedata_or": "Target paths must live inside GameData/ or CommonData/."
+      },
+      "identifier": {
+        "invalid_id_value": "Invalid ID `@VALUE@`.",
+        "use_letters_digits_dots_underscores_or_hyphens": "Stick to letters, digits, dots, underscores, or hyphens (and skip reserved Windows names like CON or NUL)."
+      },
+      "path_error": {
+        "keep_a_regular_file_or_folder_inside": "Use a normal file or folder inside the allowed directory."
+      },
+      "read_limited": {
+        "choose_a_file": "Point this at a file, not a folder.",
+        "file_exceeds_the_limit_byte_input_limit": "File is larger than the @LIMIT@-byte safety limit.",
+        "input_is_not_a_regular_file": "Expected a regular file here.",
+        "reduce_concurrent_work_or_the_input_file": "Lower concurrency or shrink the file size.",
+        "reduce_the_input_size_or_restore_the": "Shrink the file or restore the original metadata file."
+      },
+      "relative": {
+        "choose_a_file_or_subfolder_not_the": "Pick a file or subfolder inside it, not the root folder itself.",
+        "this_path_contains_a_name_windows_cannot": "This path uses a filename Windows doesn't allow.",
+        "this_path_escapes_its_owning_folder": "This path tries to climb out of its allowed folder.",
+        "use_a_relative_path_without_a_drive": "Use a relative path (no drive letter like C:\\ or network share)."
+      },
+      "remove_tree": {
+        "refusing_to_remove_the_owning_folder_or": "Refusing to delete the root folder or anything outside it."
+      }
+    },
+    "tree": {
+      "collect": {
+        "copy_sources_must_contain_regular_files_and": "Copy folders can only hold normal files and folders.",
+        "this_authored_tree_contains_a_symlink_or": "Found a symlink or junction inside this project folder."
+      },
+      "copy_tree_filtered": {
+        "copy_source_and_destination_must_not_overlap": "Source and destination folders cannot overlap.",
+        "filenames_must_be_valid_unicode": "Filenames must be valid Unicode text."
+      }
+    }
+  },
+  "resources": {
+    "directory": {
+      "restore_the_resources_folder_from_the_ymb": "Restore the resources/ folder from the YMB download.",
+      "ymb_s_resources_folder_is_missing": "YMB's resources/ folder is missing."
+    }
+  },
+  "storage": {
+    "generator": {
+      "generator_source_lies_outside_the_mod_configuration": "Generator source code lives outside the mod's config folder.",
+      "keep_generator_sources_inside_the_folder_containing": "Keep generator code inside the same folder as ymb.mod.yaml."
+    }
+  },
+  "templates": {
+    "budget": {
+      "limit": {
+        "template_values_exceed_the_256_mib_resolution": "Template expansion hit the 256 MiB memory limit.",
+        "use_smaller_variable_values_or_a_generator": "Trim down huge variable expansions, or switch to a Rust generator."
+      },
+      "value_bytes": {
+        "template_value_nesting_exceeds_the_limit": "Template data is nested too deeply."
+      }
+    },
+    "expression": {
+      "expect": {
+        "expected_text_found_arg1": "Expected `@TEXT@`, found `@ARG1@`."
+      },
+      "expr": {
+        "an_expression_list_cannot_end_with_a": "Remove the trailing comma at the end of this list.",
+        "expected_a_member_name_after": "Expected a field name after '.'",
+        "expected_an_expression_found_arg0": "Expected a value or expression, found `@ARG0@`.",
+        "expression_nesting_exceeds_the_limit": "Expression is nested too deeply.",
+        "unknown_expression_helper_name": "Unknown helper function `@NAME@()`."
+      },
+      "new": {
+        "a_decimal_point_must_be_followed_by": "Put a digit after the decimal point.",
+        "expression_exceeds_the_size_limit": "Expression is longer than allowed.",
+        "invalid_expression_number": "Not a valid number.",
+        "invalid_unicode_escape": "Invalid Unicode escape in string.",
+        "unclosed_expression_string": "String inside expression is missing its closing quote.",
+        "unclosed_string_escape": "Backslash escape at the end of the string is incomplete.",
+        "unsupported_expression_token_text": "Unexpected token `@TEXT@` in expression."
+      }
+    },
+    "helpers": {
+      "helper": {
+        "len_expects_a_string_array_or_object": "len() works on text, lists, or objects.",
+        "missing_argument_arg0_to_name": "@NAME@() is missing argument #@ARG0@.",
+        "pluck_entry_has_no_key_field": "An item in pluck() is missing the `@KEY@` field.",
+        "pluck_requires_a_field_name": "pluck() needs a field name.",
+        "range_expects_one_two_or_three_arguments": "range() takes 1, 2, or 3 numbers.",
+        "range_step_cannot_be_zero": "range() step cannot be 0 (that would loop forever).",
+        "unknown_helper_name": "Unknown helper `@NAME@`."
+      }
+    },
+    "mod": {
+      "array": {
+        "expected_an_array": "Expected a list here."
+      },
+      "compare": {
+        "comparison_requires_strings_or_numbers": "You can only compare text with text, or numbers with numbers."
+      },
+      "error": {
+        "check_the_variable_names_value_types_and": "Double-check your variable names, types, and `${...}` expression syntax."
+      },
+      "integer": {
+        "expected_an_integer_within_the_supported_range": "Expected a whole number within the supported range."
+      },
+      "member_key": {
+        "a_member_key_must_be_a_string": "A lookup key must be text or a whole number."
+      },
+      "number": {
+        "arithmetic_produced_a_non_finite_number": "Math overflowed or produced a non-finite number (infinity / NaN)."
+      },
+      "numeric": {
+        "expected_a_finite_number": "Expected a regular number here."
+      },
+      "read_member": {
+        "array_index_is_out_of_range": "List index is out of range.",
+        "member_access_requires_an_object_array_or": "You can only index into an object, list, or text string.",
+        "object_has_no_requested_member": "That object doesn't have the requested field.",
+        "string_index_is_out_of_range": "Text index is out of range.",
+        "string_index_splits_a_unicode_surrogate_pair": "Text index landed in the middle of a multi-byte character."
+      }
+    },
+    "resolver": {
+      "evaluate_inner": {
+        "division_or_remainder_by_zero": "Tried to divide by zero — math says no."
+      },
+      "evaluate": {
+        "expression_evaluation_exceeds_the_nesting_limit": "Expression recursion went too deep."
+      },
+      "interpolate": {
+        "unterminated_template_expression": "Opened `${` and never closed it with `}`."
+      },
+      "resolve_path": {
+        "circular_template_variable_reference_involving_arg0": "Circular variable loop involving `@ARG0@`.",
+        "template_reference_chain_exceeds_the_nesting_limit": "Variable references chain too deeply.",
+        "unknown_template_variable_or_member_arg0": "Unknown variable or field `@ARG0@`."
+      },
+      "resolve": {
+        "template_resolution_exceeds_the_nesting_limit": "Template expansion went too deep."
+      }
+    }
+  },
+  "text": {
+    "apply": {
+      "text_changes_overlap_or_use_an_invalid": "Text edits overlap or point past the end of the file."
+    },
+    "budget_error": {
+      "text_comparison_exceeds_its_configured_work_or": "File diff is too large for the current safety limit.",
+      "use_explicit_layering_or_adjust_the_named": "Layer these mods explicitly with dependencies/priority, or bump the diff limit in settings."
+    },
+    "conflict": {
+      "keep_independent_edits_disjoint_or_explicitly_order": "Edit different lines, or set project priority/dependencies so one builds cleanly on top of the other."
+    },
+    "merge": {
+      "contributors_change_overlapping_lines_near_arg0": "Two mods edited the same lines near @ARG0@."
+    }
+  }
+}

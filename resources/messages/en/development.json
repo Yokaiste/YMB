@@ -1,0 +1,154 @@
+{
+  "bootstrap": {
+    "no_executable": "Cargo finished without producing the dev launcher executable.",
+    "cannot_start": "Could not start YMB dev tools: @ERROR@"
+  },
+  "common": {
+    "shared": {
+      "output": "Output"
+    }
+  },
+  "dev": {
+    "child_error": {
+      "label_failed_with_exit_code_code": "@LABEL@ failed (exit code @CODE@)."
+    },
+    "execute": {
+      "arg0_could_not_run_arg1": "Could not run @ARG0@: @ARG1@"
+    },
+    "finish": {
+      "elapsed": "Elapsed"
+    },
+    "help": {
+      "build_saves_only_dist_ymb_exe_release": "build updates dist/YMB.exe. release packages and verifies the full portable ZIP before replacing dist/.",
+      "clean_requires_confirmation_use_yes_in_scripts": "clean asks before deleting. Pick Yes interactively, or pass -Yes in scripts.",
+      "development_commands": "Development commands",
+      "development_commands_operate_on_ymb_itself_manage": "These commands build and maintain YMB itself. Use YMB.exe for mod projects.",
+      "message_codes_docs_references_message_codes_md": "Message codes: docs/references/message-codes.md.",
+      "shortcuts_take_priority_ignoring_case_use_bu": "Shortcuts always win (case-insensitive). Unique prefixes like 'bu' for build work too.",
+      "update_runs_engine_deps_check_use_pull": "update refreshes Rust + Cargo deps and runs check. pull updates the git repo."
+    },
+    "invoke": {
+      "clean_cancelled_no_work_started": "clean cancelled — nothing touched.",
+      "clean_needs_yes_in_a_noninteractive_session": "clean needs -Yes when running non-interactively.",
+      "keep_settings_authored_projects_and_saved_originals": "Your settings, mod projects, and saved originals stay safe.",
+      "name_completed": "@NAME@ done.",
+      "remove_builder_compiler_caches": "Clear Cargo compiler caches (target/).",
+      "remove_generated_work_previews_executables_and_release": "Remove build scratch, previews, executables, and dist/ packages.",
+      "review_the_cleanup_command_then_repeat_with": "Check what clean deletes, then re-run with -Yes.",
+      "run_clean_again_when_ready": "Run clean whenever you're ready."
+    },
+    "menu": {
+      "build": "Build",
+      "check": "Check",
+      "folder": "Folder",
+      "maintain": "Maintain",
+      "release": "Release",
+      "ymb_development": "YMB development"
+    },
+    "parse": {
+      "development_commands_must_be_unicode": "Command arguments must be valid Unicode.",
+      "use_a_listed_development_command": "Pick a command from the dev menu."
+    },
+    "plan": {
+      "apply_clippy_fixes": "Apply Clippy fixes",
+      "build_ymb_exe": "Build YMB.exe",
+      "check_development_frontend": "Test Dev.bat launcher",
+      "check_types": "Check Rust types",
+      "format_source": "Format Rust code",
+      "open_ymb": "Launch YMB menu",
+      "prepare_ymb_release_archive": "Build YMB release ZIP",
+      "pull_checkout": "Pull latest commits",
+      "remove_compiler_caches": "Clear Cargo target/",
+      "remove_generated_files": "Clear generated files",
+      "run_clippy": "Run Clippy lints",
+      "run_tests": "Run workspace tests",
+      "update_dependencies": "Update Cargo deps",
+      "update_rust": "Update Rust toolchain",
+      "verify_ymb_release": "Verify YMB release ZIP"
+    },
+    "run": {
+      "command": "Command",
+      "development_name": "Dev · @NAME@",
+      "press_enter_to_return": "Press Enter to return"
+    },
+    "shared": {
+      "build_only_the_optimized_dist_ymb_exe": "Build dist/YMB.exe",
+      "cargo_xtask_clean_cargo_clean": "Wipe dist/ & target/",
+      "check_rust_types_in_the_builder": "Type-check workspace",
+      "close_this_menu": "Quit",
+      "engine_deps_check": "Rust + deps + check",
+      "format_cargo_clippy_fix": "Auto-format & fix lints",
+      "format_rust_source": "Format Rust (rustfmt)",
+      "open_the_ymb_menu_from_source": "Launch YMB from source",
+      "prepare_and_verify_the_full_ymb_archive": "Pack & verify YMB ZIP",
+      "pull_this_checkout_with_git_pull_ff": "Git pull (--ff-only)",
+      "read_the_development_command_guide": "Dev commands & tips",
+      "run_builder_tests": "Run Rust & Dev tests",
+      "run_clippy_with_warnings_treated_as_errors": "Clippy (-D warnings)",
+      "update_cargo_dependencies_within_their_constraints": "Update Cargo.lock deps",
+      "update_the_stable_rust_compiler_and_tools": "Update Rust toolchain",
+      "verify_the_portable_builder_archive": "Smoke-test dist/ ZIP"
+    }
+  },
+  "inspect": {
+    "bench": {
+      "measure_ndf": "Benchmark NDF parser"
+    },
+    "scan": {
+      "missing_data_folder": "scan needs a WARNO mod folder containing GameData/ and CommonData/.",
+      "real_folder_ndf_scan_failed": "Some WARNO NDF files failed to parse.",
+      "scan_commondata": "Scan NDF files in CommonData/",
+      "scan_gamedata": "Scan NDF files in GameData/"
+    }
+  },
+  "main": {
+    "clean": {
+      "a_builder_operation_is_active_or_interrupted": "A YMB command is running or interrupted — finish it in YMB before cleaning.",
+      "development_cleanup_would_remove_protected_data_at": "Refusing to clean protected data at @ARG0@."
+    },
+    "error": {
+      "fix_the_failed_check_and_retry": "Fix the error above and try again."
+    },
+    "run": {
+      "bench_needs_an_ndf_file": "Pass an .ndf file path to bench.",
+      "built_dist_arg0": "Built dist/@ARG0@",
+      "save_ymb_exe": "Save dist/YMB.exe",
+      "cargo_xtask_build_release_verify_release_clean": "cargo xtask build | release | verify-release | clean | scan <mod-folder> | bench <ndf-file>\nRun Dev.bat for the interactive dev menu.",
+      "removed_work_caches_packages_and_copied_executables": "Cleaned work, caches, packages, and copied binaries (settings & saved originals kept).",
+      "scan_needs_a_warno_mod_folder": "Pass a WARNO mod folder path to scan.",
+      "unexpected_arguments": "Unexpected arguments — run cargo xtask help.",
+      "unknown_command_command_run_cargo_xtask_help": "Unknown command '@COMMAND@' — run cargo xtask help."
+    },
+    "with_distribution": {
+      "distribution_output_would_overwrite_configured_data_at": "dist/ would overwrite configured data at @ARG0@."
+    }
+  },
+  "package": {
+    "package": {
+      "create_archive": "Pack portable ZIP",
+      "packaged_arg0_arg1_bytes": "Saved @ARG0@ (@ARG1@ bytes)",
+      "save_archive": "Save verified ZIP to dist/"
+    }
+  },
+  "verify": {
+    "verify_release": {
+      "verbose_json_progress": "Verbose JSON builds must keep stdout clean JSON and send plain stage/target progress to stderr.",
+      "an_external_caller_s_working_directory_must": "Running YMB.exe from another folder must still use its own installation directory.",
+      "missing_resources": "Release ZIP missed or altered a required resource file.",
+      "missing_rust_must_return_e38_without_prompts": "Missing Rust must return E38, mark the failed stage, and keep the previous preview.",
+      "missing_starter_workflow": "Portable init must include the starter GitHub release workflow.",
+      "portable_command_failed": "Portable YMB command failed.",
+      "portable_json_command_failed_or_wrote_unexpected": "Portable JSON command failed or leaked unexpected stderr.",
+      "portable_recovery_did_not_restore_exact_bytes": "Portable recovery did not restore exact original bytes.",
+      "portable_version_differs_from_the_root_manifest": "Portable YMB version does not match Cargo.toml.",
+      "release_must_keep_the_executable_sdk_and": "Release must keep YMB.exe, SDK, and defaults outside disposable .ymb data.",
+      "release_tree_file_was_changed_or_omitted": "Release file changed or missing: @ARG0@",
+      "removing_ymb_must_leave_the_installed_executable": "Deleting .ymb must leave YMB.exe and the SDK working.",
+      "template_edit_ignored": "Portable init did not pick up edited starter example files.",
+      "the_executable_lost_its_json_output_or": "YMB.exe lost its JSON output or exit code.",
+      "the_release_archive_must_contain_its_ymb": "Release ZIP must wrap its files inside a YMB/ folder.",
+      "unknown_filters_must_fail_and_preserve_the": "Unknown filters must fail and preserve the previous preview.",
+      "verified_executable_cli_json_checksums_static_imports": "Verified portable YMB: CLI/JSON, checksums, static DLL imports, Unicode paths, sync/recover, error handling, and clean .ymb reset."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+[workspace]
+members = ["src/core", "src/ymb", "src/sdk", "src/xtask", "src/fixture-generator"]
+resolver = "3"
+
+[workspace.package]
+version = "2.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license-file = "LICENSE"
+repository = "https://github.com/Yokaiste/YMB"
+
+[workspace.metadata.ymb]
+config-version = 3
+json-version = 5
+plugin-version = 3
+cache-version = 2
+journal-version = 4
+state-version = 1
+
+[workspace.metadata.ymb.generator.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.11.3"
+saphyr = "0.4"
+clap = { version = "4.6.10", features = ["derive", "string"] }
+semver = "1"
+strsim = "0.11"
+serde_path_to_error = "0.1.20"
+toml = "1.2.3"
+regex = "1.13"
+uuid = { version = "1.29", features = ["v4"] }
+tempfile = "3.27"
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+crossterm = { version = "0.29", default-features = false, features = ["events", "windows"] }
+unicode-width = "0.2.3"
+windows-sys = { version = "0.101.0", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+inefficient_to_string = "warn"
+large_enum_variant = "warn"
+manual_let_else = "warn"
+redundant_clone = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

@@ -1,0 +1,1197 @@
+{
+  "arguments": {
+    "diagnostic": {
+      "invalid_command_arguments": "Those command options don't quite line up.",
+      "run_arg0_help_for_available_commands_and": "Run @ARG0@ --help to see the available commands and flags."
+    },
+    "split": {
+      "a_quoted_argument_is_not_closed": "You opened a quote and never closed it.",
+      "close_the_matching_single_or_double_quote": "Add the matching ' or \" quote and try again."
+    },
+    "suggest": {
+      "did_you_mean_arg0": "Did you mean @ARG0@?"
+    }
+  },
+  "commands": {
+    "inspect": {
+      "cleanup": {
+        "a_cleanup_path_contains_project_configuration": "Skipping cleanup: that path contains mod config files.",
+        "check_temporary_and_protected_paths": "Check temporary and protected paths",
+        "choose_a_disposable_temporary_directory": "Point cleanup only at disposable temporary folders.",
+        "unrecognized_recovery_file": "Your recovery folder has an extra file YMB didn't put there.",
+        "keep_recovery_file": "Move that file somewhere safe, then run cleanup --all again.",
+        "remove_disposable_files": "Clear disposable files",
+        "run_recover_before_cleanup_all": "Run recover first before deleting saved originals with cleanup --all.",
+        "saved_originals_are_still_needed_by_synced": "Cannot wipe saved originals while synced files still depend on them.",
+        "summary": {
+          "plan": {
+            "one": "Would remove @COUNT@ temporary path.",
+            "other": "Would remove @COUNT@ temporary paths."
+          },
+          "remove": {
+            "one": "Removed @COUNT@ temporary path.",
+            "other": "Removed @COUNT@ temporary paths."
+          }
+        }
+      },
+      "find": {
+        "choose_file": "Pass --file to search a specific file under GameData/ or CommonData/.",
+        "field_needs_a_nonempty_name_value_pair": "--field expects Name=Value (neither side can be empty).",
+        "no_files": "No NDF files are in this selection.",
+        "optional_file_missing": "An optional NDF file is missing (skipping).",
+        "search_ndf_objects": "Search game objects",
+        "searching_file": "Searching @FILE@",
+        "select_files_to_search": "Choose files to search",
+        "summary": {
+          "one": "@COUNT@ match (@SHOWN@ shown).",
+          "other": "@COUNT@ matches (@SHOWN@ shown)."
+        },
+        "supply_both_the_field_name_and_value": "Write both field name and value separated by '=', like MaxDamages=10."
+      },
+      "inspect": {
+        "an_interrupted_operation_is_pending": "A previous command got cut off mid-write and needs rollback.",
+        "arg0_arg1_matched_no_projects_or_patches": "@ARG0@ '@ARG1@' didn't match any project or patch.",
+        "check_installation_and_saved_originals": "Check installation and saved originals",
+        "doctor_summary": "@FILES@ · @PROBLEMS@.",
+        "read_projects_and_resolve_selection": "Read projects and selection",
+        "recover_saved_originals_or_restore_the_base": "Run recover to restore saved originals, or restore clean files from WARNO.",
+        "run_build_to_roll_back_the_interrupted": "Run build to undo the interrupted write and build a fresh preview (or recover --yes to restore all originals).",
+        "selection_summary": "@PROJECTS@ and @PATCHES@ selected.",
+        "the_mod_data_folder_is_missing": "The WARNO mod data folder is missing.",
+        "use_list_without_filters_to_see_the": "Run list without filters to see all available project and patch IDs."
+      }
+    },
+    "mod": {
+      "build": {
+        "an_optional_patch_could_not_run": "Skipped an optional patch because its target didn't match.",
+        "apply_files_and_save_originals": "Save originals and apply to WARNO",
+        "build_project_arg0": "Build @ARG0@",
+        "check_references_and_final_output": "Verify references and output",
+        "prepare_build_workspace": "Check generators and prepare build",
+        "save_preview_and_finish_the_file_transaction": "Save preview",
+        "stage_preview_and_generator_owned_files": "Prepare preview",
+        "summary": {
+          "build": {
+            "one": "Built @COUNT@ file.",
+            "other": "Built @COUNT@ files."
+          },
+          "plan": {
+            "one": "Planned @COUNT@ file (dry run).",
+            "other": "Planned @COUNT@ files (dry run)."
+          },
+          "sync": {
+            "one": "Synced @COUNT@ file.",
+            "other": "Synced @COUNT@ files."
+          },
+          "sync_plan": {
+            "one": "Would sync @COUNT@ file.",
+            "other": "Would sync @COUNT@ files."
+          },
+          "validate_dry": {
+            "one": "Validated @COUNT@ file (dry run).",
+            "other": "Validated @COUNT@ files (dry run)."
+          },
+          "validate": {
+            "one": "Validated @COUNT@ file.",
+            "other": "Validated @COUNT@ files."
+          }
+        }
+      },
+      "changed_error": {
+        "keep_a_copy_of_those_changes_then": "Back up your manual edits if you want to keep them, then re-run with --reset-changed.",
+        "tracked_file_target_has_external_changes": "'@TARGET@' was edited outside YMB, so we stopped instead of overwriting your changes."
+      },
+      "check_tracked": {
+        "external_edits_to_a_tracked_file_will": "Manual edits on a tracked file will be reset.",
+        "include_all_contributors_in_the_sync_selection": "Include every mod that edits this shared file — or run recover first to swap combinations cleanly.",
+        "this_sync_would_remove_excluded_contributors_from": "Syncing this subset would drop another mod's changes from a shared file."
+      },
+      "commit_owned": {
+        "an_owned_write_escaped_the_source_project": "A generator tried to write outside its own mod folder.",
+        "use_context_owned_file_helpers": "Use the SDK's owned-file helpers so writes stay inside your project."
+      },
+      "recover": {
+        "check_saved_originals_and_selected_files": "Check saved originals and selected files",
+        "check_tracked_selection": "Run doctor --verbose to see tracked files and their mods, then fix --mod or --patch.",
+        "empty_combination": "No tracked files match that --mod / --patch combination.",
+        "unknown_filter": "No tracked file matches @OPTION@ '@VALUE@'.",
+        "recovery_also_undoes_changes_outside_your_selection": "Restoring this shared file also rolls back other mods' edits on it.",
+        "restore_whole_files": "Restore vanilla originals",
+        "summary": {
+          "plan": {
+            "one": "Would restore @COUNT@ tracked file.",
+            "other": "Would restore @COUNT@ tracked files."
+          },
+          "restore": {
+            "one": "Restored @COUNT@ tracked file.",
+            "other": "Restored @COUNT@ tracked files."
+          }
+        },
+        "update_recovery_records": "Update recovery records"
+      },
+      "sync": {
+        "existing_original_backup_has_unexpected_contents": "Saved original backup doesn't match what YMB recorded."
+      }
+    }
+  },
+  "common": {
+    "counts": {
+      "patches": {
+        "one": "@COUNT@ patch",
+        "other": "@COUNT@ patches"
+      },
+      "problems": {
+        "one": "@COUNT@ issue",
+        "other": "@COUNT@ issues"
+      },
+      "projects": {
+        "one": "@COUNT@ project",
+        "other": "@COUNT@ projects"
+      },
+      "tracked_files": {
+        "one": "@COUNT@ tracked file",
+        "other": "@COUNT@ tracked files"
+      }
+    },
+    "shared": {
+      "add_or_create_project": "Drop a mod into mods/ or pick [9] init to create a fresh one.",
+      "build_and_play": "Build & play",
+      "builder": "Builder",
+      "cache": "Cache",
+      "configured_roots_differ_from_the_interrupted_operation": "Your configured paths changed since the interrupted command started.",
+      "configured_timeout_exceeds_the_supported_clock_range": "That timeout value is way too large for the system clock.",
+      "details": "Details",
+      "details_hint": "Press [D] in the menu or add --verbose.",
+      "elapsed": "Elapsed",
+      "input_is_not_a_regular_file": "Expected a regular file here.",
+      "next": "Next",
+      "no_projects_found": "No mod projects found yet.",
+      "overrides": "Overrides",
+      "preview": "Preview",
+      "projects": "Projects",
+      "retry_after_the_other_writer_has_finished": "Wait for the other program to finish editing the file, then retry.",
+      "rust_is_ready": "Rust is ready.",
+      "rust_is_required_for_some_actions": "Setup portable Rust",
+      "selection": "Selection",
+      "settings": "Settings",
+      "systemroot_is_missing": "Windows SystemRoot environment variable is missing.",
+      "warno_mod": "WARNO mod"
+    }
+  },
+  "config": {
+    "context": {
+      "resolve_mode": {
+        "duplicate_customization_key": "Duplicate override '@KEY@' — keys differ only in UPPER/lowercase.",
+        "configured_roots_must_not_be_empty": "Folder path settings cannot be blank.",
+        "choose_separate_folder": "@NAME@ points to @PATH@. Give it its own separate folder.",
+        "create_a_mod_with_warno_s_tools": "Create a fresh mod with WARNO's CreateNewMod.bat, then point paths.gameRoot at it (or put YMB inside it).",
+        "field_must_be_a_mapping": "@FIELD@ must be a key-value YAML section.",
+        "name_cannot_contain_the_builder_root": "@NAME@ cannot wrap the YMB folder itself.",
+        "name_contains_the_installation_settings_file": "@NAME@ overlaps YMB's local settings file.",
+        "name_must_not_contain_the_warno_mod": "@NAME@ cannot wrap the WARNO mod folder.",
+        "name_overlaps_live_game_data": "@NAME@ overlaps live WARNO GameData/CommonData.",
+        "name_overlaps_other_name": "@NAME@ overlaps @OTHER_NAME@.",
+        "name_overlaps_reserved_compiler_or_rust_engine": "@NAME@ overlaps YMB's Rust engine storage.",
+        "name_overlaps_reserved_distribution_storage": "@NAME@ overlaps YMB's dist/ release folder.",
+        "paths_cacheroot_must_stay_inside_this_builder": "paths.cacheRoot must stay inside YMB's .ymb/ folder.",
+        "settings_key_must_be_a_positive_integer": "settings.@KEY@ must be a whole number of 1 or higher.",
+        "the_warno_mod_folder_needs_gamedata_and": "No WARNO mod found here — expected GameData/ and CommonData/ folders.",
+        "variables_must_be_a_mapping": "variables must be a key-value YAML section."
+      }
+    },
+    "mod": {
+      "config_error": {
+        "correct_the_named_project_file_see_docs": "Fix that line in your config file (field reference: docs/references/configuration.md)."
+      }
+    },
+    "project": {
+      "check_common": {
+        "a_generator_needs_executable_project_or_both": "A generator needs an executable path, a Rust project path, or both.",
+        "generator_ids_must_be_unique_within_their": "Two generators in this config share the same id.",
+        "generator_tests_need_an_id_and_before": "Each generator test needs an id and when: before or after.",
+        "name_must_be_nonempty_text_and_variables": "name cannot be empty, and variables must be a key-value YAML section."
+      },
+      "check_file": {
+        "invalid_file_operation_or_expected_file_count": "Invalid file operation or expected file count.",
+        "invalid_file_operation_source_root_or_path": "Invalid source folder or path on file operation."
+      },
+      "check_requirement": {
+        "invalid_allowunsupportedymb_version_e": "Invalid allowUnsupportedYmb version: @E@",
+        "this_project_requires_ymb_requirement_found_version": "This mod expects YMB @REQUIREMENT@, but you're running @VERSION@."
+      },
+      "discover": {
+        "a_patch_needs_targets_files_or_generators": "This patch doesn't do anything yet — add targets, files, or generators.",
+        "a_target_needs_a_file_and_operations": "Each target needs a file path and at least one operation.",
+        "customization_names_unknown_patch_id": "Your local override names an unknown patch `@ID@`.",
+        "customization_names_unknown_project_id": "Your local override names an unknown project `@ID@`.",
+        "duplicate_patch_id_arg0": "Two patches in this mod share the id `@ARG0@`.",
+        "optional_requires_ndf_targets": "optional: true only applies to patches with NDF targets.",
+        "patch_scope_must_be_prod_or_dev": "Patch scope must be 'prod' or 'dev'.",
+        "project_id_arg0_is_also_used_by": "Project id `@ARG0@` is already claimed by @ARG1@."
+      },
+      "variables": {
+        "key_is_a_reserved_built_in_variable": "`@KEY@` is a reserved built-in variable name."
+      }
+    },
+    "release": {
+      "download_source": {
+        "set_release_url_or_dependencies_url_to": "Point release.url / prereleaseUrl or dependencies[].url / prereleaseUrl directly at a .zip file over HTTPS (not a GitHub repo or release webpage).",
+        "the_download_url_must_point_directly_to": "Download URL must point directly to a mod .zip archive over HTTPS."
+      },
+      "validate_publication": {
+        "invalid_assets": "release.assets must be filenames inside dist/ (no folder slashes).",
+        "invalid_branch_rule": "Each branch rule needs a branch name or anchored regex (^...$), plus a single-line tag.",
+        "invalid_managed_tags": "release.managedTags must be empty or an anchored regex (^...$).",
+        "invalid_regex": "Invalid regex '@PATTERN@': @ERROR@",
+        "invalid_title_or_category": "Release titles and discussion categories must be single lines (and titles cannot be blank)."
+      },
+      "validate_release": {
+        "dependency_reason_must_be_one_line_of": "Dependency reason must fit on one line.",
+        "duplicate_download_dependency": "This download dependency is listed more than once.",
+        "invalid_release_version_error": "Invalid release.version: @ERROR@",
+        "invalid_repository_url": "repository must be a single-line https:// URL.",
+        "prerelease_url_requires_url": "release.prereleaseUrl needs release.url as its stable fallback."
+      }
+    },
+    "yaml": {
+      "decode": {
+        "config_version_version_is_unsupported_this_ymb": "Config format version @VERSION@ isn't supported here (this YMB expects version @ARG1@).",
+        "version_must_be_an_integer": "version must be a whole number (like version: 3)."
+      },
+      "yaml_value": {
+        "unresolved_or_cyclic_yaml_alias": "Broken or circular YAML anchor/alias.",
+        "unsupported_yaml_tag_or_scalar_value": "Unsupported YAML tag or value type.",
+        "yaml_mapping_keys_must_be_strings": "YAML keys must be plain text strings.",
+        "yaml_nesting_or_expansion_exceeds_the_limit": "YAML nesting or alias expansion exceeded the safety limit."
+      },
+      "yaml": {
+        "configuration_must_be_a_mapping": "Config file must start with key: value entries at the top level.",
+        "configuration_must_contain_exactly_one_yaml_document": "Config file must contain a single YAML document (no extra --- separators).",
+        "yaml_configuration_exceeds_the_16_mib_limit": "YAML file is larger than the 16 MiB limit."
+      }
+    }
+  },
+  "deploy": {
+    "dependencies": {
+      "visit": {
+        "different_download_links_name_the_same_project": "Two different download links claim the same project ID or folder.",
+        "download_dependencies_contain_a_cycle": "Mod download dependencies form a loop."
+      }
+    },
+    "download": {
+      "api_pages": {
+        "ymb_metadata_exceeds_the_10_000_entry": "YMB release list exceeded the 10,000-entry limit. Check https://github.com/Yokaiste/YMB for manual downloads."
+      },
+      "builder_asset": {
+        "download_ymb": "Download and verify YMB",
+        "find_compatible_ymb": "Find a compatible YMB release",
+        "no_supported_stable_or_preview_ymb_version": "No matching YMB version was found. Latest available is @VERSION@ — it might not match these mods.",
+        "try_the_latest_stable_ymb_y_n": "Try YMB @VERSION@ anyway? [Y/N]",
+        "trying_an_unsupported_ymb_version_requires_confirmation": "Using an untested YMB version needs confirmation. Run interactively or pass --try-latest-ymb. Help: https://github.com/Yokaiste/YMB",
+        "using_supported": "Using YMB @VERSION@.",
+        "using_unsupported": "Using untested YMB @VERSION@.",
+        "visit_https_github_com_yokaiste_ymb_for": "Visit https://github.com/Yokaiste/YMB for current releases. Your existing setup was left untouched."
+      },
+      "choose_builder": {
+        "no_downloadable_stable_ymb_release_was_found": "Could not find a downloadable YMB release. Visit https://github.com/Yokaiste/YMB for manual setup."
+      },
+      "curl": {
+        "windows_curl_exe_is_missing_restore_the": "Windows curl.exe is missing — restore it or grab the manual ZIP instead.",
+        "windows_systemroot_is_missing": "Windows SystemRoot is missing."
+      },
+      "download": {
+        "download_url_must_use_https": "Download URL must start with https://."
+      },
+      "release_asset": {
+        "expected_one_builder_archive": "Expected one Windows x64 YMB ZIP in that release.",
+        "the_release_asset_has_no_sha_256": "Release asset is missing its SHA-256 checksum.",
+        "unexpected_release_download_url": "Unexpected release download host."
+      },
+      "requirement": {
+        "the_mod_s_requires_field_must_be": "The mod's 'requires' field must be a version range like \">=2.1.0, <3\"."
+      }
+    },
+    "lock": {
+      "acquire": {
+        "another_command_is_using_ymb_close_it": "Another YMB window is busy right now — let it finish, then run the installer again."
+      }
+    },
+    "mod": {
+      "confirm": {
+        "confirmation_requires_a_terminal_use_yes_to": "Confirmation needs a terminal (or pass --yes to install automatically)."
+      },
+      "dependency_choice": {
+        "also_install_arg0_reason_y_n": "Also install @ARG0@?@REASON@ [Y/N]",
+        "optional_dependency_choices_need_a_terminal_use": "Optional mods need a terminal — pass --yes to skip them or --with NAME to include one."
+      },
+      "main": {
+        "deploy_arg0_arg1": "Install @ARG0@ @ARG1@",
+        "press_enter_to_close": "Press Enter to close"
+      },
+      "options": {
+        "about": "Install YMB and apply the selected WARNO mods in one shot.",
+        "builder": "Use a local YMB ZIP (paired with --project).",
+        "game": "WARNO mod folder to install into (defaults to this installer's folder).",
+        "help": "Show installer options.",
+        "instructions": "Drop this installer inside your WARNO mod folder (beside GameData, CommonData, and GenerateMod.bat). Offline local ZIPs need a matching .zip.sha256 file beside them.\n\nUpdating restores tracked files and refreshes YMB/ — back up any hand edits first.\n\nOnce done, double-click GenerateMod.bat and enable the mod in WARNO.",
+        "prerelease": "Prefer prerelease mod downloads (with stable fallback) and the latest matching beta/preview YMB.",
+        "preserve_user_data": "Keep your custom settings and saved mod identities when updating.",
+        "project": "Use a local mod ZIP (repeat for each mod).",
+        "try_latest_ymb": "Try the latest available YMB if no exact match exists.",
+        "version": "Print mod and installer version.",
+        "with": "Include an optional add-on mod by name or URL (repeatable).",
+        "yes": "Install without asking (skips optional mods not passed with --with)."
+      },
+      "placement": {
+        "a_previous_operation_is_pending_finish_recovery": "A previous operation was interrupted — finish recovery in YMB before updating.",
+        "arg0_is_a_git_checkout_update_it": "@ARG0@ is a Git repo — pull updates with Git instead (or use a separate WARNO mod folder).",
+        "save_the_installer_in_a_warno_mod": "Move this installer into a WARNO mod folder (created with CreateNewMod.bat, right next to GameData/ and GenerateMod.bat).",
+        "ymb_contains_builder_source_keep_this_checkout": "YMB/ here is a source checkout — don't overwrite it with the portable installer."
+      },
+      "read_archive": {
+        "a_mod_archive_must_contain_one_project": "Mod ZIP must contain one project folder.",
+        "the_mod_archive_is_empty": "That mod ZIP is empty."
+      },
+      "run": {
+        "another_mod_installer_is_running_in_this": "Another installer is already running in this folder.",
+        "apply_projects": "Apply selected mods to WARNO",
+        "change_ymb_ymb_config_yaml_or_your": "Want to tweak anything? Edit YMB/.ymb/config.yaml or YMB/mods/, open YMB/YMB.exe to sync, then re-run GenerateMod.bat.",
+        "check_interrupted_installation": "Check for interrupted setup",
+        "check_local_archives": "Verify local mod ZIPs",
+        "check_local_builder": "Verify local YMB ZIP",
+        "check_project_build": "Test-build mods against your WARNO files",
+        "deployment_cancelled_no_work_started": "Install cancelled — nothing touched.",
+        "deployment_cancelled_the_installation_is_unchanged": "Install cancelled — existing files untouched.",
+        "docs": "Docs",
+        "download_project": "Download and verify @NAME@",
+        "edit": "Tweak",
+        "fresh_build_failed": "Mods failed to build against this WARNO mod folder. Check the error above before retrying.",
+        "guide": "Guide",
+        "help": "Help",
+        "install_and_sync_arg0_in_arg1": "Install and apply @ARG0@ into @ARG1@.",
+        "installation_appeared": "A YMB/ folder appeared mid-setup — re-run the installer to confirm replacing it.",
+        "offline_installation_needs_builder_and_project_zips": "Offline install needs both --builder and --project ZIPs.",
+        "optional": "optional",
+        "prepare_installation": "Stage YMB and selected mods",
+        "prerelease_fallback": "Prerelease download for @NAME@ unavailable — falling back to stable.",
+        "preserved_configuration_was_rejected_before_recovery_the": "Carried-over settings didn't pass validation — your existing install and game files are untouched.",
+        "provide_one_project_zip_for_arg0": "Pass one --project ZIP for @ARG0@.",
+        "provide_project_zips_only_for_selected_projects": "Only pass --project ZIPs for mods you selected.",
+        "replace_the_entire_ymb_folder_including_settings": "Replace YMB/ completely (settings, edits, extra mods, and saved originals). Back up anything custom first.",
+        "replace_ymb_preserve_compatible_settings_and_declared": "Update YMB/ while keeping your settings and saved identities for these mods (removes other mods and direct edits).",
+        "required": "required",
+        "restore_all_tracked_live_files_including_external": "Restore all tracked WARNO files (including manual edits) back to vanilla originals first.",
+        "restore_saved_files": "Restore vanilla originals",
+        "save_installation": "Install new YMB folder",
+        "the_download_link_returned_a_different_primary": "Download link served a different mod than expected.",
+        "the_projects_are_installed_but_applying_stopped": "Mods installed into YMB/, but applying to WARNO failed — check the error above.",
+        "unknown_optional_dependency_in_with_use_help": "Unknown add-on name in --with. Run --help to see the available names.",
+        "update_build_failed": "Update test-build failed — your current mods and saved originals are still intact.",
+        "ymb_install_exists_without_its_installer_marker": ".ymb-install/ contains unrecognized files — keep it safe and use a clean WARNO mod folder."
+      }
+    },
+    "payload": {
+      "read": {
+        "deploy_configuration_checksum_mismatch": "Installer payload checksum mismatch — re-download the installer.",
+        "invalid_deploy_configuration_length": "Corrupted installer payload header."
+      },
+      "write": {
+        "deploy_configuration_exceeds_1_mib": "Installer metadata exceeds 1 MiB.",
+        "use_an_ordinary_ymb_executable_to_create": "Build deploy installers using a regular YMB.exe, not another Deploy executable."
+      }
+    },
+    "stage": {
+      "allow_builder_version": {
+        "the_builder_manifest_has_no_version": "YMB release manifest is missing its version."
+      },
+      "carry_engine": {
+        "a_rust_installation_is_active_wait_for": "Rust is currently installing — wait for it to finish before updating YMB."
+      },
+      "check_preserved_layout": {
+        "preserving_user_data_requires_the_default_sourcemods": "--preserve-user-data only works with default sourceMods, workRoot, and cacheRoot folders. Back up custom layouts manually."
+      },
+      "check_update_paths": {
+        "finish_pending_operations_and_use_the_default": "Finish any pending operations and use the default lock folder before updating.",
+        "the_builder_did_not_report_recoveryroot": "Existing YMB didn't report its recovery folder.",
+        "the_builder_needs_to_report_operationlockroot_download": "Installed YMB is too old to report its lock folder — download the latest YMB release.",
+        "this_installation_has_a_custom_recoveryroot_recover": "Custom recovery folder detected — run recover manually before replacing YMB."
+      },
+      "restore_live": {
+        "another_command_synced_files_during_recovery_close": "Another command synced files mid-recovery — close other YMB windows and retry.",
+        "ymb_points_at_another_warno_mod_folder": "Existing YMB points at a different WARNO mod folder — check gameRoot first."
+      },
+      "stage": {
+        "the_builder_package_needs_its_executable_and": "YMB archive must contain YMB.exe and ymb.config.yaml (without local .ymb/config.yaml overrides).",
+        "the_staged_builder_rejected_the_projects_the": "The new YMB rejected these mod configs — your existing setup was left untouched."
+      }
+    },
+    "transaction": {
+      "install": {
+        "install_failed_e_restore_failed_restore_keep": "Install failed (@E@) and restoring backup also failed (@RESTORE@). Keep .ymb-install/before safe."
+      },
+      "recover": {
+        "an_interrupted_update_found_an_unrecognized_ymb": "Interrupted update found an unrecognized YMB/ folder — keep YMB/ and .ymb-install/before to inspect.",
+        "an_unrecognized_ymb_install_next_folder_already": "Unrecognized .ymb-install-next/ folder already exists — move it out of the way first."
+      }
+    }
+  },
+  "diagnostics": {
+    "data": {
+      "files_prepared_for_removal": "Files prepared for removal.",
+      "files_prepared_for_writing": "Files prepared for writing.",
+      "rolled_back_an_interrupted_operation_before_starting": "Cleaned up an interrupted operation before starting."
+    }
+  },
+  "engine": {
+    "files": {
+      "check_file_owner": {
+        "patches_changing_the_same_file_need_an": "Two patches edit the same file — declare a patch dependency so YMB knows which runs first."
+      },
+      "check_references": {
+        "no_finished_ndf_file_references_name": "Nothing in the built NDF files references '@NAME@'.",
+        "update_the_block_that_should_reference_it": "Hook it up from the block that should use it (or drop expect.referenced if WARNO loads it directly)."
+      },
+      "file_operations": {
+        "add_requires_an_absent_destination": "Cannot add file — destination already exists.",
+        "file_operation_expected_arg0_files_found_arg1": "Expected @ARG0@ files, found @ARG1@.",
+        "file_removal_has_no_files_left_to": "Nothing left to remove at that path."
+      }
+    },
+    "materialized": {
+      "combine": {
+        "a_deletion_conflicts_with_another_contribution": "One mod deletes a file another mod edits.",
+        "a_file_target_overlaps_another_output_s": "A file path collides with another mod's folder.",
+        "generated_output_changes_text_outside_its_declared": "Generator edited text outside its declared generated block.",
+        "independent_byte_exact_outputs_contain_different_data": "Two mods output different versions of the same binary/whole file.",
+        "independent_outputs_create_different_versions_of_the": "Two mods both created the same brand-new file with different content."
+      },
+      "original": {
+        "a_ymb_marked_file_has_no_saved": "This file has a YMB marker, but no saved vanilla original exists here."
+      },
+      "read_values": {
+        "numeric_definition_arg0_was_not_found": "Could not find numeric value '@ARG0@'.",
+        "definition_arg0_is_not_numeric": "'@ARG0@' exists, though its value isn't a plain number."
+      },
+      "report_conflict": {
+        "compare_original_current_and_incoming_files_in": "Compare the files saved in the conflict preview folder, adjust your patch/mod order, and rebuild."
+      }
+    },
+    "mod": {
+      "conflict": {
+        "keep_independent_edits_disjoint_or_declare_ordering": "Keep edits on separate fields/lines, or set dependency order + allowWriteToModifiedFiles if one mod intentionally builds on the other."
+      },
+      "missing": {
+        "correct_the_path_or_restore_the_missing": "Check the spelling or restore the missing file.",
+        "input_target_does_not_exist": "Could not find '@TARGET@'."
+      },
+      "resolve_path_template": {
+        "a_path_template_resolved_to_a_non": "Path template evaluated to something other than text.",
+        "use_a_string_variable_for_paths": "Use a text variable when building file paths."
+      }
+    },
+    "pipeline": {
+      "materialize_project": {
+        "a_generator_output_collides_with_its_mod": "Generator output collides with a whole-file replacement in the same mod.",
+        "a_mod_wide_replacement_collides_with_a": "Whole-file replacement collides with a patch or file operation in the same mod.",
+        "file_operations_and_ndf_targets_cannot_own": "A file operation and an NDF patch target cannot both edit the same file.",
+        "processing_arg0_ndf_targets_with_up_to": "  Processing @ARG0@ NDF files across up to @ARG1@ threads."
+      },
+      "materialize": {
+        "project_arg0_arg1_selected_patches": "@ARG0@ · @ARG1@ selected patches."
+      },
+      "run_patch_job": {
+        "processing_target": "Patching @TARGET@",
+        "rebuild_the_cache": "Rebuild with --no-cache to refresh."
+      }
+    }
+  },
+  "init": {
+    "choose": {
+      "choose_a_listed_example_with_example": "Pick one of the installed starters with --example.",
+      "choose_a_starter_example": "Pick a starter template.",
+      "choose_an_example": "Starter template",
+      "example_names_must_be_valid_unicode": "Starter folder names must be valid Unicode.",
+      "no_starter_example_matches_requested": "No starter template matches '@REQUESTED@'.",
+      "no_starter_example_was_selected": "No starter template picked.",
+      "no_starter_examples_are_installed": "No starter templates are installed.",
+      "restore_ymb_s_resources_examples_folder_or": "Restore resources/examples/ from the YMB download (or add your own template folder).",
+      "run_init_again_and_choose_an_example": "Run init again and pick a starter template.",
+      "starter_examples": "Starter templates",
+      "use_example_with_one_of_arg0": "Pass --example with one of: @ARG0@."
+    },
+    "create": {
+      "choose_another_id_or_edit_the_existing": "Pick a different --id or edit the existing project.",
+      "created_project_id": "Created starter project '@ID@'.",
+      "project_name_must_not_be_empty": "Project name cannot be blank.",
+      "supply_name": "Pass --name \"Your Mod Name\".",
+      "that_project_folder_already_exists": "A project folder with that ID already exists.",
+      "that_project_id_is_already_in_use": "Another mod already uses that project ID.",
+      "the_example_must_contain_config_ymb_mod": "Starter template needs a valid config/ymb.mod.yaml with the new project ID.",
+      "unknown_starter_placeholder_key": "Unknown placeholder in starter template: @KEY@."
+    }
+  },
+  "main": {
+    "check_cli": {
+      "reset_changed_cannot_be_used_with_dry": "--reset-changed can't be combined with --dry-run (dry runs never write anyway)."
+    },
+    "confirmation_items": {
+      "also_delete_unused_recovery_data_at_arg0": "Delete unused recovery data at @ARG0@.",
+      "apply_its_files_and_removals_to_arg0": "Write changes into @ARG0@ (originals backed up automatically).",
+      "build_this_selection_and_replace_the_preview": "Build selection and refresh preview at @ARG0@.",
+      "delete_build_work_at_arg0": "Clear build scratch at @ARG0@.",
+      "delete_result_caches_at_arg0": "Clear cached build results at @ARG0@.",
+      "delete_unprotected_temporary_paths_configured_by_the": "Clear temporary paths configured by selected projects.",
+      "discard_external_edits_to_tracked_files_when": "Overwrite manual edits on tracked files.",
+      "finish_rolling_back_the_interrupted_operation_first": "Finish rolling back the interrupted operation first.",
+      "projects_and_patches": "Projects: @ARG0@ · Patches: @ARG1@",
+      "scope": "Scope: @SCOPE@",
+      "restore_all_contributions_to_each_selected_file": "Roll back every mod's changes on those files and free their backups.",
+      "restore_selected_whole_files_in_arg0_from": "Restore selected files in @ARG0@ back to saved originals."
+    },
+    "main": {
+      "command_help_requested": "Command help.",
+      "version_requested": "Version info."
+    },
+    "positive": {
+      "expected_a_positive_integer": "expected a whole number of 1 or higher"
+    },
+    "read_cli": {
+      "find_file_conflicts_with_selection": "Use --file by itself (without --mod, --patch, or --scope).",
+      "option_does_not_apply_to_command": "--@OPTION@ doesn't apply to @COMMAND@.",
+      "option_requires_command": "--@OPTION@ needs a command (like build, sync, list, or doctor).",
+      "pass_a_command": "Pass a command before or after your options, or run YMB.exe --help."
+    },
+    "run_once": {
+      "arg0_cancelled_no_work_started": "@ARG0@ cancelled — nothing changed.",
+      "check_project_destination": "Check project destination",
+      "init_needs_id": "init needs --id.",
+      "init_needs_name": "init needs --name.",
+      "permanent_project_id": "Project ID (short, e.g. my_mod)",
+      "project_name": "Mod display name",
+      "review_a_dry_run_first_then_repeat": "Preview it with --dry-run first, then re-run with --yes.",
+      "run_the_command_again_when_ready": "Run the command again whenever you're ready.",
+      "supply_id_and_name": "Pass both --id and --name.",
+      "this_command_needs_yes_in_a_noninteractive": "Pass --yes to confirm writes in a non-interactive terminal.",
+      "write_the_starter_project": "Create starter project files"
+    },
+    "shared": {
+      "action_build": "Build a safe preview without touching WARNO files.",
+      "action_cleanup": "Clear disposable build scratch and caches.",
+      "action_doctor": "Check installation health, tracked files, and recovery state.",
+      "action_explain": "See why each patch is included or skipped.",
+      "action_find": "Search WARNO game objects by name, type, or field.",
+      "action_generators": "Sync managed generator Cargo.toml files from YMB and mod configs.",
+      "action_init": "Create a ready-to-play starter mod project.",
+      "action_installrust": "Install portable Rust locally (only needed for compiling Rust generators).",
+      "action_list": "Show selected projects, patches, and generators.",
+      "action_recover": "Roll tracked files back to their saved vanilla originals.",
+      "action_release": "Package mod ZIPs and standalone Deploy installers.",
+      "action_sync": "Build, back up originals, and apply changes to WARNO.",
+      "action_validate": "Check templates, rules, generators, and NDF syntax without saving.",
+      "build_and_manage_your_warno_mod": "Build, combine, and maintain WARNO mods without losing edits to game patches.",
+      "cleanup_all": "Also clear unused recovery records.",
+      "find_field": "Match text in a direct field value (Name=Text).",
+      "find_files": "Search specific GameData/ or CommonData/ files (repeatable; skips project filters).",
+      "find_limit": "Max matches to show.",
+      "find_name": "Match text in object names.",
+      "find_type_name": "Match text in object types.",
+      "init_description": "Short mod description (also shown on the starter welcome screen).",
+      "init_example": "Starter template name (auto-picked if only one exists).",
+      "init_id": "Short permanent project ID (e.g. my_mod).",
+      "init_name": "Display name shown in WARNO.",
+      "open_the_menu_ymb_exe_start_a": "Interactive menu: .\\YMB.exe\nNew starter mod:  .\\YMB.exe init --id my_mod --name \"My Mod\"\nDocs:             docs/README.md\nDiscord:          https://discord.gg/33Sqn6dTjf",
+      "option_dry_run": "Preview what would happen without writing any files.",
+      "option_install_rust": "Install portable Rust automatically if a generator needs compiling.",
+      "option_json": "Output structured JSON for scripts and tools.",
+      "option_mods": "Filter by project ID or name (repeatable).",
+      "option_no_cache": "Ignore cached results and rebuild fresh.",
+      "option_patches": "Filter by patch ID, name, or modId:patchId (repeatable).",
+      "option_require_all": "Fail if an optional patch can't apply.",
+      "option_reset_changed": "Overwrite manual edits on tracked files (back them up first).",
+      "option_scope": "Use 'prod' (normal) or 'dev' (include development patches).",
+      "option_verbose": "Show every file, metric, and full diagnostic detail.",
+      "option_yes": "Skip confirmation prompts.",
+      "option_ymb_path": "Use a YMB installation in another folder.",
+      "release_prerelease": "Mark packaged Deploy installers as prerelease (tries prereleaseUrl first, falls back to stable url)."
+    }
+  },
+  "menu": {
+    "choose_projects": {
+      "choose_at_least_one_listed_shortcut_or": "Select at least one project (or type 'all').",
+      "choose_one_of_the_listed_shortcuts_or": "Pick one of the listed shortcuts or project IDs.",
+      "choose_projects": "Select projects",
+      "disabled_in_configuration": " (disabled in config)",
+      "enter_shortcuts_or_ids_separated_by_commas": "  Type shortcuts or IDs separated by commas, or 'all' for everything.",
+      "i7_no_projects_found_use_init_to": "  [I7] No mod projects yet — use init to create your first one.",
+      "leave_empty_to_keep_the_current_selection": "  Press Enter empty to keep your current selection.",
+      "no_project_was_selected": "No projects selected.",
+      "unknown_project_item": "Unknown project: @ITEM@"
+    },
+    "menu_input": {
+      "name_does_not_accept_command_options": "@NAME@ doesn't take extra options.",
+      "no_command_was_supplied": "No command entered.",
+      "the_command_name_is_empty": "Command name is empty.",
+      "type_a_command_followed_by_its_options": "Type a command and its options, or open help.",
+      "use_options_with_an_action_for_example": "Attach flags to an action instead, like: build --mod my_mod"
+    },
+    "menu": {
+      "all_projects": "all projects",
+      "an_interrupted_command_needs_rollback_use_doctor": "Previous command got interrupted — run doctor to check it.",
+      "an_operation_lock_exists_use_doctor_before": "A lock file is still present — run doctor before starting another command.",
+      "applied": "Applied",
+      "applied_status": "@FILES@ · @PREVIEW@",
+      "build_a_preview_to_review_this_selection": "Run build to preview safely before touching WARNO.",
+      "command": "Command",
+      "command_failed": "Failed",
+      "completed": "Done",
+      "development_normal": "dev + normal",
+      "field_name_value": "Field (Name=Value)",
+      "find_game_objects": "Search game objects",
+      "gamedata_or_commondata_file": "GameData/ or CommonData/ file",
+      "last_command": "Last run",
+      "leave_a_filter_empty_to_match_any": "  Leave any filter blank to match everything.",
+      "leave_the_file_empty_to_search_the": "  Leave file blank to search your selected patch targets.",
+      "more": "More",
+      "name_contains": "Name contains",
+      "no_saved_preview": "no preview yet",
+      "normal": "normal",
+      "off": "off",
+      "on": "on",
+      "preferences": "Preferences",
+      "read_installation": "Reading YMB setup",
+      "rebuild_after_changing_settings_or_selection_review": "Preview ready — run sync to apply, then run GenerateMod.bat.",
+      "saved_preview_available": "preview ready",
+      "selection_counts": "@PROJECTS@ · @PATCHES@",
+      "selection_dry": "@PROJECTS@ · @PATCHES@ · dry run",
+      "tools": "Tools",
+      "type_contains": "Type contains"
+    },
+    "pause": {
+      "press_enter_to_return": "Press Enter to return"
+    },
+    "shared": {
+      "build_and_apply_this_selection_to_warno": "Apply mods to WARNO",
+      "change_the_project_selection": "Pick mod projects",
+      "check_installation_and_recovery_records": "Health & recovery",
+      "check_this_selection_without_saving_output": "Check rules & NDF",
+      "close_ymb": "Quit YMB",
+      "create_a_starter_mod_project": "Create starter mod",
+      "sync_generator_manifests": "Sync generator Cargo.toml",
+      "prepare_project_archives_and_deploy_installers": "Pack ZIPs & Deploy",
+      "read_the_workflow_and_command_guide": "Guide & shortcuts",
+      "remove_build_work_and_disposable_caches": "Clear scratch & cache",
+      "restore_whole_files_from_saved_originals": "Restore vanilla files",
+      "save_a_fresh_preview_for_review": "Build safe preview",
+      "search_game_objects_by_name_type_or": "Search NDF objects",
+      "show_selected_projects_and_patches": "Active mods & patches",
+      "show_settings_files_and_storage_paths": "Config & paths",
+      "show_why_each_patch_is_included_or": "Why patches run/skip",
+      "switch_between_compact_and_detailed_reports": "Toggle verbose output",
+      "switch_between_normal_and_development_patches": "Toggle normal/dev",
+      "toggle_dry_run_mode": "Toggle dry-run mode"
+    },
+    "show_help": {
+      "after_sync_run_generatemod_bat_in_the": "After sync, double-click GenerateMod.bat in your WARNO mod folder and activate the mod in-game.",
+      "choose_projects_with_b_use_c_to": "Pick projects with [B]. Toggle dev patches with [C], verbose output with [D], or dry-run with [T].",
+      "commands": "Commands",
+      "commands_accept_cli_options_for_example_build": "Press ':' (or '/') to run any CLI command with flags, like: build --mod my_mod --dry-run",
+      "commands_sync_recover_and_cleanup_ask_once": "sync, recover, and cleanup always show what they'll change and ask before writing.",
+      "community_https_discord_gg_33sqn6dtjf": "  Discord:       https://discord.gg/33Sqn6dTjf",
+      "documentation_docs_readme_md": "\n  Docs & course: docs/README.md",
+      "shortcuts_take_priority_ignoring_case_for_example": "Shortcuts always win (ignoring case); unique prefixes like 'bu' work in the command palette too.",
+      "type_a_shortcut_command_name_or_unique": "Move with ↑/↓ + Enter, hit any shortcut key, or press ':' to type a command.",
+      "unique_option_prefixes_work_too_quote_values": "Short unique flag prefixes work too — wrap values containing spaces in quotes.",
+      "use_build_to_save_a_preview_review": "Run build first to preview changes safely before sync touches your WARNO folder.",
+      "use_d_for_full_diagnostics_message_codes": "Toggle [D] for full details. Error codes: docs/references/message-codes.md.",
+      "use_recover_to_restore_whole_files_including": "recover restores whole files back to vanilla (including any other mod's edits to those files)."
+    },
+    "show_settings": {
+      "arg0_arg1_entries": "@ARG0@ · @ARG1@ entries",
+      "cache_limit": "Cache limit",
+      "defaults": "Defaults",
+      "edit_overrides_for_this_installation_remove_an": "  Put your personal tweaks in Overrides — delete a line to fall back to Defaults.",
+      "objects_merge_lists_replace_keep_saved_originals": "  YAML sections merge; lists replace. Keep Originals intact until you recover.",
+      "originals": "Originals"
+    }
+  },
+  "plan": {
+    "dependencies": {
+      "expand_mods": {
+        "project_arg0_has_lower_priority_than_dependency": "Project `@ARG0@` runs before its dependency `@REFERENCE@` — give `@ARG0@` a higher priority.",
+        "required_mod_project_reference_is_disabled": "Required mod `@REFERENCE@` is disabled.",
+        "required_mod_project_reference_is_missing": "Required mod `@REFERENCE@` isn't installed."
+      },
+      "order_mods": {
+        "circular_mod_dependencies": "Circular mod dependencies — two projects are waiting on each other."
+      },
+      "order_patches": {
+        "circular_patch_dependencies": "Circular patch dependencies — two patches are waiting on each other."
+      },
+      "resolve_patch": {
+        "patch_dependency_reference_is_ambiguous_use_modid": "Patch dependency `@REFERENCE@` matches more than one mod — write modId:patchId instead.",
+        "required_patch_reference_is_missing": "Required patch `@REFERENCE@` doesn't exist."
+      }
+    },
+    "mod": {
+      "new": {
+        "excluded_by_mod": "filtered out by --mod",
+        "excluded_by_patch": "filtered out by --patch",
+        "excluded_by_scope": "filtered out by scope",
+        "included_as_a_required_dependency": "pulled in as a required dependency",
+        "included_by_scope_and_filters": "selected",
+        "mod_project_is_disabled": "project is disabled",
+        "patch_dependency_reference_belongs_to_a_project": "Patch dependency `@REFERENCE@` lives in a project with a higher priority.",
+        "patch_is_disabled": "patch is disabled",
+        "required_patch_reference_is_disabled": "Required patch `@REFERENCE@` is disabled.",
+        "required_patch_scope_mismatch": "Required patch `@REFERENCE@` has scope `@PATCH_SCOPE@` and cannot be included in a `@BUILD_SCOPE@` build."
+      },
+      "override_warnings": {
+        "unknown_patch_override_ignored": "Ignored a local override for a patch that wasn't found (your override file was left untouched)."
+      },
+      "require_matches": {
+        "correct_the_filters_use_list_to_see": "Fix the filter typo above — run list to see all available project and patch IDs.",
+        "selection_filters_matched_no_projects_or_patches": "Couldn't match filter: @FILTERS@."
+      },
+      "skip_dependent_patches": {
+        "depends_on_skipped": "depends on skipped @DEPENDENCY@"
+      }
+    }
+  },
+  "platform": {
+    "capture_inner": {
+      "check_compiler_diagnostics": "Read the compiler errors above.",
+      "check_compiler_output": "Check the compiler output above.",
+      "check_the_compiler_process": "Check the compiler process.",
+      "compiler_diagnostic_reader_panicked": "Compiler error-stream reader crashed.",
+      "compiler_output_exceeds_the_16_mib_control": "Compiler output exceeded the 16 MiB cap.",
+      "compiler_output_reader_panicked": "Compiler output reader crashed.",
+      "fix_the_stalled_compiler_or_dependency_download": "Check if a crate download stalled or raise settings.generatorTimeoutSeconds.",
+      "generator_compilation_exceeded_its_time_limit": "Compiling the generator took longer than the timeout.",
+      "reduce_build_script_output": "Quiet down verbose build.rs output.",
+      "reduce_generatortimeoutseconds": "Set a smaller settings.generatorTimeoutSeconds.",
+      "retry_compilation": "Try compiling again."
+    },
+    "process_error": {
+      "cannot_isolate_generator_process_error": "Couldn't put generator in a Windows job sandbox: @ERROR@",
+      "run_ymb_in_a_windows_session_that": "Run YMB in a standard Windows session that permits child job objects."
+    }
+  },
+  "plugin": {
+    "calls": {
+      "create": {
+        "generator_created_too_many_staging_files": "Generator opened too many temporary files in one run."
+      },
+      "handle_call": {
+        "invalid_or_excessive_generator_notices": "Generator sent invalid or too many notices.",
+        "skipped_generator_cache_entry_exceeding_its_namespace": "Skipped caching a generator result that exceeded its cache size budget.",
+        "token_does_not_belong_to_a_cache": "Handle does not belong to a cache entry.",
+        "token_does_not_belong_to_an_owned": "Handle does not belong to a project file.",
+        "too_many_requested_targets": "Generator requested too many target files at once.",
+        "unknown_cache_token": "Unknown cache file handle.",
+        "unknown_owned_file_token": "Unknown project file handle."
+      },
+      "owned_path": {
+        "owned_file_helpers_cannot_overwrite_project_configuration": "Generators aren't allowed to overwrite mod config YAML files."
+      },
+      "receive": {
+        "generator_closed_its_protocol_stream": "Generator closed its connection before finishing."
+      },
+      "timeout": {
+        "fix_an_unbounded_operation_or_increase_settings": "Check for an infinite loop, or bump settings.generatorTimeoutSeconds if this generator genuinely needs more time.",
+        "generator_exceeded_its_time_limit": "Generator timed out."
+      },
+      "validate_payload": {
+        "returned_payload_does_not_match_its_staging": "Generator output did not match its temporary file handle.",
+        "returned_payload_size_checksum_or_file_type": "Generator output failed size, checksum, or file-type verification."
+      }
+    },
+    "compile": {
+      "sync": {
+        "step_plan": "Read generator projects",
+        "step_sync": "Sync generator Cargo.toml files",
+        "summary": {
+          "dry_run": {
+            "one": "Checked @COUNT@ generator manifest.",
+            "other": "Checked @COUNT@ generator manifests."
+          },
+          "synced": {
+            "one": "Synced @COUNT@ generator manifest.",
+            "other": "Synced @COUNT@ generator manifests."
+          }
+        }
+      },
+      "inspect": {
+        "restore_the_generator_executable_or_register_its": "Restore the compiled generator .exe or point 'project' at its Rust source folder.",
+        "the_generator_executable_is_missing": "Compiled generator executable is missing."
+      },
+      "release_executable": {
+        "check_the_compiler_installation_and_permissions": "Check your Rust install and folder permissions.",
+        "fix_compiler_errors_in_the_owning_generator": "Fix the Rust compiler errors in that generator crate.",
+        "generator_compilation_failed": "Failed to compile generator.",
+        "check_the_generator_and_its_lockfile": "Run with --verbose to read the Rust compiler error (if Cargo.lock is out of date, refresh it first).",
+        "generator_has_no_owning_mod_configuration": "Generator doesn't belong to a mod config.",
+        "keep_generators_inside_their_mod_configuration_folder": "Keep generator source folders inside the mod's config/ directory.",
+        "preparing_generator_arg0": "Compiling @ARG0@",
+        "retry_this_command": "Try running the command again.",
+        "set_generator_binary_to_select_one_binary": "Set generator.binary to pick which binary to build.",
+        "the_generator_compiler_could_not_start": "Couldn't launch Cargo to build the generator.",
+        "the_generator_project_did_not_produce_exactly": "Generator crate didn't produce a single executable.",
+        "the_generator_was_not_prepared": "Generator wasn't built before running."
+      }
+    },
+    "mod": {
+      "execute": {
+        "a_generator_returned_duplicate_target_paths": "Generator returned the same target path twice.",
+        "build_feature": "Generating @NAME@",
+        "check_feature": "Testing @NAME@",
+        "companion_test_failed": "Generator self-test failed.",
+        "companion_tests_cannot_return_game_outputs": "Generator tests can't emit game files.",
+        "fix_the_failed_test_before_building": "Fix the failing generator test before building.",
+        "generated_region_owners_must_name_registered_generators": "Generated block owners must match a registered generator ID in the same mod.",
+        "generator_did_not_send_a_handshake": "Generator exited without starting the YMB protocol.",
+        "generator_exited_with_status": "Generator exited with @STATUS@.",
+        "generator_identity_phase_arg2": "  Generator @IDENTITY@ · @PHASE@@ARG2@.",
+        "generator_input_closed": "Generator pipe closed unexpectedly.",
+        "generator_returned_too_many_results": "Generator returned more files than allowed.",
+        "generator_sent_a_second_handshake": "Generator sent a duplicate startup handshake.",
+        "output_has_no_host_issued_staging_token": "Generator output is missing its temporary output handle.",
+        "output_token_belongs_to_another_target_or": "Generator output handle belongs to a different target.",
+        "request_ids_must_increase": "Generator sent out-of-order request IDs."
+      }
+    }
+  },
+  "release": {
+    "mod": {
+      "portable_builder": {
+        "cannot_create_the_deploy_installer_ymb_s": "Can't build a Deploy installer because YMB's portable files and source are missing.",
+        "extract_the_complete_ymb_archive_and_run": "Run YMB.exe from a complete extracted YMB ZIP (or dist/YMB.exe inside a YMB source checkout)."
+      },
+      "progress_steps": {
+        "check_generator_registrations": "Check generators",
+        "create_name_archive": "Pack @NAME@ ZIP",
+        "create_name_deploy_installer": "Build Deploy-@NAME@.exe",
+        "plan_project_releases": "Plan mod releases",
+        "prepare_installer_files": "Prepare installer base",
+        "save_name_files_in_dist": "Save @NAME@ into dist/",
+        "stage_name_files": "Stage @NAME@ files",
+        "verify_name_release": "Verify @NAME@ package"
+      },
+      "run": {
+        "generator_source_must_stay_inside_its_mod": "Generator source code must live inside the mod's config/ folder.",
+        "no_mod_projects_are_available_to_release": "No mod projects selected to release.",
+        "release_include_must_name_extra_files_outside": "release.include is only for extra files outside config/ (config, caches, and dist/ are handled automatically).",
+        "rust_is_not_available": "Rust isn't installed — skipped building the Deploy installer (run install-rust first, or run from a full YMB release folder).",
+        "summary": {
+          "plan": {
+            "one": "Planned @COUNT@ release.",
+            "other": "Planned @COUNT@ releases."
+          },
+          "prepare": {
+            "one": "Packaged @COUNT@ release.",
+            "other": "Packaged @COUNT@ releases."
+          }
+        }
+      }
+    },
+    "verify": {
+      "verify_installer": {
+        "a_preserved_update_discarded_a_declared_identity": "Preserved update dropped a declared identity file.",
+        "a_preserved_update_discarded_local_settings": "Preserved update altered settings or kept removed-mod overrides.",
+        "a_rejected_update_changed_installed_or_live": "Rejected update touched installed or live files.",
+        "an_unsupported_builder_must_retain_authored_requirements": "Unsupported-YMB override must keep authored requirements and store acceptance locally.",
+        "an_update_must_recover_every_tracked_file": "Update must restore every tracked file and replace unselected projects.",
+        "deployment_must_stop_after_sync_explain_the": "Deploy must report skipped items, print next steps, and clean up scratch.",
+        "failed_build_replaced_the_installation": "Failed update check touched installed mods, game files, or saved originals.",
+        "fresh_deployment_must_sync_the_project_and": "Fresh deploy must sync the mod + required dependencies and skip unselected optional ones.",
+        "installer_verification_returned_arg0": "Installer verification returned @ARG0@.",
+        "nested_required_and_selected_optional_dependencies_must": "Nested required and chosen optional dependencies must all install and sync.",
+        "rejecting_an_unsupported_builder_changed_live_files": "Rejecting an unsupported YMB touched live files.",
+        "sync_did_not_save_originals": "Sync failed to save originals.",
+        "the_deploy_executable_reports_a_different_project": "Deploy installer reported the wrong project or version.",
+        "the_explicit_unsupported_version_attempt_failed_verification": "Explicit unsupported-version check failed.",
+        "the_installer_accepted_a_folder_outside_a": "Installer accepted a folder that isn't a WARNO mod."
+      }
+    }
+  },
+  "rust": {
+    "activate": {
+      "error_restoring_the_previous_engine_failed_restore": "@ERROR@ (and rolling back the previous Rust install failed: @RESTORE@)"
+    },
+    "cancelled": {
+      "action_cancelled": "Cancelled.",
+      "choose_another_action_when_ready": "Pick another command whenever you're ready."
+    },
+    "checksum": {
+      "the_official_installer_checksum_is_invalid": "Official Rust installer checksum file looks malformed."
+    },
+    "check": {
+      "check_rust": "Check Rust & linker"
+    },
+    "install_error": {
+      "automatic_rust_installation_failed": "Automatic Rust setup hit a snag.",
+      "manual_installation_is_recommended_run_ymb_exe": "Manual install is the safest route — run YMB.exe install-rust in a terminal for step-by-step instructions."
+    },
+    "install_portable": {
+      "activate_portable_rust_locally": "Activate local Rust",
+      "automatic_installation_supports_windows_x64_install_rust": "Auto-install only supports Windows x64 — install Rust manually on this OS.",
+      "check_portable_rust": "Check local Rust",
+      "download_official_installer": "Download official Rust installer",
+      "downloading_the_official_rust_installer": "Downloading rustup-init.exe",
+      "install_portable_rust": "Install portable Rust",
+      "rust_is_installed_and_ready": "Rust is installed and ready to compile generators.",
+      "the_official_installer_checksum_does_not_match": "Downloaded Rust installer checksum didn't match — aborting for safety.",
+      "verify_compiler_and_linker": "Verify compiler & linker"
+    },
+    "setup": {
+      "automatic": "Automatic",
+      "cancel": "Cancel",
+      "choice": "Rust setup",
+      "install_portable_rust_for_ymb": "Download & install portable Rust inside YMB",
+      "install_rust_outside_ymb": "Install Rust yourself via rustup",
+      "manual": "Manual",
+      "manual_installation_is_recommended": "Manual Rust installation is recommended here.",
+      "manual_instructions": "Install Rust @MINIMUM@ or newer (with Cargo):\n1. Download rustup: https://rust-lang.org/tools/install/\n2. If using MSVC, install the C++ Build Tools + Windows SDK that rustup asks for.\n   Guide: https://rust-lang.github.io/rustup/installation/windows-msvc.html\n3. Once finished, press Enter here to recheck.",
+      "press_enter_to_recheck_or_0_to": "Press Enter to recheck, or 0 to go back",
+      "recommended": "(recommended)",
+      "stop_this_action": "Skip for now"
+    },
+    "verify": {
+      "the_compiled_program_cannot_run_without_external": "Compiled test binary couldn't run without extra runtime DLLs."
+    }
+  },
+  "state": {
+    "lock": {
+      "lock_error": {
+        "unrecognized_contents": "YMB's operation lock folder has unexpected files inside.",
+        "choose_lock_folder": "Point paths.operationLockRoot at a dedicated empty folder for YMB's lock.",
+        "wait_for_other_commands_to_finish_then": "Wait for any other YMB command to finish and retry (use --verbose to see the lock path — don't delete an active lock).",
+        "ymb_s_operation_lock_is_busy_or": "YMB's operation lock is busy or blocked."
+      }
+    },
+    "markers": {
+      "unwrap_marked": {
+        "different_owners": "File header lists different mods than YMB's recovery manifest.",
+        "tracked_marked_output_has_changed": "A YMB-managed file was modified externally.",
+        "tracked_marker_footer_is_invalid": "YMB footer marker at the end of this file was edited or damaged.",
+        "tracked_marker_footer_is_missing": "YMB footer marker at the end of this file is missing.",
+        "tracked_marker_header_is_incomplete": "YMB header marker at the top of this file is incomplete.",
+        "tracked_marker_header_is_invalid": "YMB header marker at the top of this file was edited or damaged.",
+        "tracked_marker_headers_do_not_agree": "YMB header and footer markers on this file don't match."
+      }
+    },
+    "mod": {
+      "checked_metadata": {
+        "recovery_metadata_exceeds_the_64_mib_limit": "Recovery metadata exceeded the 64 MiB safety limit.",
+        "reduce_the_selected_output_or_split_projects": "Reduce the number of modified files or split mods across folders."
+      },
+      "file_hash": {
+        "a_protected_target_is_not_a_regular": "Expected a regular file at a tracked path."
+      },
+      "load": {
+        "cannot_read_recovery_manifest_e": "Could not read recovery manifest: @E@",
+        "recovery_files_exist_but_manifest_json_is": "Saved backups exist, but manifest.json is missing.",
+        "recovery_manifest_contains_invalid_or_duplicate_target": "Recovery manifest has invalid or duplicate file entries.",
+        "unlisted_original": "Found a saved original that isn't listed in manifest.json.",
+        "unsupported_recovery_state_format": "Recovery folder uses an unsupported format version."
+      },
+      "original_backup": {
+        "original_backup_checksum_does_not_match": "Saved original backup checksum mismatch.",
+        "original_backup_is_missing_for_arg0": "Saved original backup is missing for `@ARG0@`."
+      },
+      "recovery": {
+        "restore_the_named_data_from_a_trusted": "Don't wipe .ymb/state — restore the missing or damaged backup from a clean copy."
+      }
+    },
+    "recovery": {
+      "check_swaps": {
+        "an_unrelated_preview_appeared_while_rollback_was": "A new preview folder appeared while rollback was pending.",
+        "interrupted_preview_metadata_is_invalid": "Interrupted preview rollback metadata is invalid.",
+        "previous_preview_checksum_does_not_match_nothing": "Previous preview checksum mismatch — nothing rolled back.",
+        "previous_preview_is_missing_or_damaged_nothing": "Previous preview backup is missing or damaged — nothing rolled back.",
+        "published_preview_changed_while_rollback_was_pending": "Preview changed while rollback was pending."
+      },
+      "recover_pending": {
+        "invalid_interrupted_preview_path": "Invalid interrupted preview path.",
+        "transaction_has_no_format_version": "Interrupted rollback journal is missing its version.",
+        "unsupported_transaction_version_version": "Unsupported rollback journal version @VERSION@."
+      },
+      "rollback": {
+        "configured_roots_differ_from_those_protected_by": "Configured folders changed since the interrupted command ran.",
+        "interrupted_journal_has_an_invalid_snapshot_name": "Interrupted journal has an invalid backup filename.",
+        "interrupted_journal_repeats_a_target": "Interrupted journal lists the same file twice.",
+        "invalid_protected_file_hashes": "Invalid file checksums in rollback journal.",
+        "rollback_snapshot_is_missing_or_damaged_no": "Rollback backup is missing or damaged — nothing restored.",
+        "the_file_changed_while_rollback_was_pending": "This file changed while rollback was pending — back up your edits and restore the expected file before retrying."
+      },
+      "tree_hash": {
+        "preview_contains_a_link": "Preview folder contains a symbolic link or junction.",
+        "preview_contains_a_special_file": "Preview folder contains a special non-file entry."
+      }
+    },
+    "transaction": {
+      "begin": {
+        "an_interrupted_operation_is_still_pending": "A previous interrupted write still needs rollback."
+      },
+      "commit": {
+        "the_operation_committed_successfully_only_journal_cleanup": "Files updated fine — only journal cleanup was left unfinished."
+      },
+      "journal_path": {
+        "an_authored_state_journal_target_lies_outside": "Journal points outside a mod's config/ folder."
+      },
+      "protect": {
+        "a_protected_file_changed_outside_this_operation": "A file changed outside YMB while this command was running.",
+        "a_protected_file_changed_while_its_preimage": "A file changed while YMB was saving a backup copy of it.",
+        "file_changed_since_check": "This file changed right after YMB checked it."
+      }
+    }
+  },
+  "store": {
+    "capture": {
+      "choose_a_file": "Point this at a regular file.",
+      "input_changed_while_being_read": "Input file changed mid-read.",
+      "retry_after_its_writer_finishes": "Wait for whatever is editing that file to finish, then retry."
+    },
+    "optional": {
+      "cache_storage_is_unavailable_continuing_without_the": "Cache folder isn't writable right now — continuing without cache."
+    },
+    "read": {
+      "a_staged_input_changed_during_this_operation": "A temporary build file changed unexpectedly mid-build.",
+      "retry_after_stopping_other_programs_that_edit": "Close anything touching .ymb/ build files and try again."
+    },
+    "text": {
+      "text_input_is_not_valid_utf_8": "File isn't valid UTF-8 text.",
+      "use_a_binary_generator_for_binary_assets": "Use a binary generator or file copy operation for non-text assets."
+    }
+  },
+  "ui": {
+    "banner": {
+      "yokaiste_s_mod_builder_arg0": "Yokaiste's Mod Builder @ARG0@"
+    },
+    "command": {
+      "input_matches_more_than_one_command": "'@INPUT@' matches several commands.",
+      "no_command_matches_input": "No command matches '@INPUT@'.",
+      "type_a_listed_shortcut_or_command_name": "Pick a shortcut or command from the menu (or hit help).",
+      "type_more_letters_arg0": "Be a little more specific: @ARG0@."
+    },
+    "confirm": {
+      "confirm_this_command": "Ready to apply?",
+      "continue_y_n": "Continue [Y/N]"
+    },
+    "findings": {
+      "errors": {
+        "one": "@COUNT@ error",
+        "other": "@COUNT@ errors"
+      },
+      "findings": "Findings",
+      "warnings": {
+        "one": "@COUNT@ warning",
+        "other": "@COUNT@ warnings"
+      }
+    },
+    "generators": {
+      "disabled": "Generator: @ID@ (disabled)",
+      "enabled": "Generator: @ID@"
+    },
+    "lines": {
+      "arg0_arg1_elapsed_arg2": "[@ARG0@/@ARG1@]  Elapsed @ARG2@"
+    },
+    "messages": {
+      "cause": "Cause",
+      "compare": "Compare",
+      "contributors": "Contributors",
+      "current": "Current",
+      "did_you_mean": "Did you mean",
+      "fix": "Fix",
+      "incoming": "Incoming",
+      "intentional": "Intentional",
+      "more_items": {
+        "one": "+@COUNT@ more (run with --verbose to see it)",
+        "other": "+@COUNT@ more (run with --verbose to see all)"
+      },
+      "operation_arg0": "operation #@ARG0@",
+      "review": "Review",
+      "text_count_occurrences": "@TEXT@ (@COUNT@ occurrences)"
+    },
+    "prompt": {
+      "key_accept": "Accept",
+      "key_all": "All/none",
+      "key_cancel": "Cancel",
+      "key_command": "Type command",
+      "key_confirm": "Confirm",
+      "key_hotkey": "Key",
+      "key_jump": "Jump",
+      "key_move": "Move",
+      "key_quit": "Quit",
+      "key_run": "Run",
+      "key_save": "Save",
+      "key_select": "Select",
+      "key_switch": "Switch",
+      "key_toggle": "Toggle",
+      "more_above": "▲ @COUNT@ more above",
+      "more_below": "▼ @COUNT@ more below",
+      "no": " No ",
+      "palette_label": "Command (empty = cancel)",
+      "run_a_command_with_arguments_or_open": "Pass a command directly or run YMB in an interactive terminal.",
+      "terminal_input_was_closed": "Terminal input closed.",
+      "yes": " Yes "
+    },
+    "report": {
+      "a_command_holds_the_operation_lock": "Another command holds the operation lock",
+      "an_interrupted_operation_needs_recovery": "Interrupted operation waiting for rollback",
+      "archive": "Archive",
+      "arg0_files": "@ARG0@ files",
+      "arg0_files_arg1_tests_checks": "@ARG0@ files  ·  @ARG1@  ·  @TESTS@ checks",
+      "build_metrics": "Build metrics",
+      "build_work": "Build work",
+      "changed_files": {
+        "one": "@COUNT@ file",
+        "other": "@COUNT@ files"
+      },
+      "changes": "Changes",
+      "checks": "Checks",
+      "deploy": "Deploy",
+      "files_and_folders": "Files & folders",
+      "generator_current": "current",
+      "generator_standalone": "standalone",
+      "generator_updated": "updated",
+      "generator_would_update": "would update",
+      "generators": "Generators",
+      "installation": "Installation",
+      "kept": "Kept",
+      "matches": "Matches",
+      "more_paths": {
+        "one": "+@COUNT@ more path (use --verbose to see it).",
+        "other": "+@COUNT@ more paths (use --verbose to see all)."
+      },
+      "no_pending_operation": "All clear (no pending rollback)",
+      "operation": "Operation",
+      "prepared": "Prepared",
+      "priority": "Priority",
+      "project": "Project",
+      "project_patches": {
+        "one": "@ID@  @NAME@ (@COUNT@ patch)",
+        "other": "@ID@  @NAME@ (@COUNT@ patches)"
+      },
+      "protected_paths": {
+        "one": "@COUNT@ protected path",
+        "other": "@COUNT@ protected paths"
+      },
+      "ready": "Ready",
+      "recovery": "Recovery",
+      "release": "Release",
+      "remove_additions": "Files to remove",
+      "restore_originals": "Originals to restore",
+      "review_the_plan_then_run_sync": "Looks good? Run sync to apply it to WARNO.",
+      "review_the_preview_then_run_sync_to": "Preview saved — check it, then run sync to apply to WARNO.",
+      "review_the_reported_issues_and_preview_before": "Check the findings and preview above before syncing.",
+      "review_the_reported_issues_before_building_a": "Check the findings above before building a preview.",
+      "review_the_reported_issues_before_running_generatemod": "Check the findings above before running GenerateMod.bat.",
+      "run_build_to_save_a_preview_of": "Run build next to save a preview of this selection.",
+      "run_generatemod_bat_then_enable_the_mod": "Now run GenerateMod.bat and enable the mod in WARNO.",
+      "skip": "SKIP",
+      "skipped_reason": "Skipped: @REASON@",
+      "unnamed": "(unnamed)",
+      "use": "USE "
+    }
+  }
+}

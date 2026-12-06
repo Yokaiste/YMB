@@ -1,0 +1,7 @@
+/config/dist/
+/config/.ymb/g/
+/config/.ymb/dist-stage/
+/config/.ymb/dist.previous/
+/config/.ymb/dist.lock
+/config/generator/target/
+**/target/

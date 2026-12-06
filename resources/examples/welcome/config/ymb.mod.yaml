@@ -1,0 +1,18 @@
+# Your WARNO mod settings — full reference: YMB/docs/references/configuration.md
+version: @FORMAT@
+id: @ID@
+name: @NAME@
+description: @DESCRIPTION@
+requires: @REQUIRES@
+
+release:
+  version: @RELEASE_VERSION@
+  # Direct HTTPS link to your release ZIP enables a one-click Deploy installer:
+  # url: https://github.com/YOUR_NAME/YOUR_REPO/releases/latest/download/@PROJECT_ID@-config.zip
+  # prereleaseUrl: https://github.com/YOUR_NAME/YOUR_REPO/releases/download/preview/@PROJECT_ID@-config.zip
+  # include: [LICENSE, README.md]
+
+# Shared variables (use ${name} in patches & CSVs). Keep tokens stable after sharing.
+variables:
+  titleToken: @TITLE@
+  detailToken: @DETAIL@

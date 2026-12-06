@@ -1,0 +1,263 @@
+{
+  "checks": {
+    "assert_text_matches": {
+      "supply_a_valid_regular_expression": "Pass a valid regular expression pattern."
+    }
+  },
+  "common": {
+    "shared": {
+      "correct_this_configuration_value": "Fix this value in your config file.",
+      "expected_output_staging_path": "Expected a temporary output file path from YMB."
+    }
+  },
+  "compiler": {
+    "manifest": {
+      "choose_workspace_or_explicit_dependency": "Set an explicit version in ymb.cargo.toml, or inherit one of YMB's shared dependencies: @AVAILABLE@.",
+      "create_generator_manifest": "Add ymb.cargo.toml (or Cargo.toml) in the generator folder, or fix its project path in your config.",
+      "fix_generator_template": "Fix the syntax or settings in ymb.cargo.toml.",
+      "invalid_manifest_root": "ymb.cargo.toml must be a TOML table.",
+      "invalid_package_name": "Cannot derive a valid Cargo crate name from mod id '@ID@'.",
+      "missing_project": "Generator manifest is missing.",
+      "missing_sdk_workspace": "YMB SDK workspace Cargo.toml was not found.",
+      "restore_ymb_sdk": "Restore YMB's sdk/ folder or run from a complete YMB installation.",
+      "set_package_name": "Set name under [package] in ymb.cargo.toml using ASCII letters, digits, underscores, or hyphens (starting with a letter or underscore).",
+      "unknown_workspace_dependency": "Dependency '@NAME@' inherits from YMB (workspace = true), but YMB does not provide it."
+    },
+    "sdk_workspace": {
+      "correct_the_sdk_workspace_manifest": "Fix the YMB SDK Cargo.toml manifest.",
+      "missing_workspace_table": "YMB SDK Cargo.toml is missing its [workspace] section."
+    },
+    "toolchain": {
+      "check": {
+        "the_compiler_or_host_standard_library_is": "Rust compiler or its standard library is missing."
+      },
+      "discover_for": {
+        "found_rust_arg0_need_minimum_or_newer": "Found Rust @ARG0@, but this generator needs Rust @MINIMUM@ or newer."
+      },
+      "load_manifest": {
+        "correct_the_generator_cargo_toml": "Fix the generator's Cargo.toml."
+      },
+      "parse_version": {
+        "invalid_program_version_output": "Could not read version from @PROGRAM@."
+      },
+      "project_requirement": {
+        "correct_package_rust_version": "Fix package.rust-version in Cargo.toml.",
+        "set_workspace_package_rust_version": "Set workspace.package.rust-version in Cargo.toml.",
+        "the_inherited_rust_version_is_missing_from": "Cargo.toml inherits rust-version, but workspace.package doesn't define one."
+      },
+      "required": {
+        "install_rust_to_continue_with_this_action": "This step needs Rust to compile a generator.",
+        "run_ymb_exe_install_rust_or_repeat": "Run YMB.exe install-rust (or add --install-rust) to install portable Rust locally."
+      }
+    }
+  },
+  "context": {
+    "cache_key": {
+      "use_serializable_cache_key_inputs": "Use JSON-serializable values for cache keys."
+    },
+    "cache_read": {
+      "expected_a_cached_payload": "Expected cached data from YMB."
+    },
+    "cache_write": {
+      "expected_a_cache_write_result": "Expected a cache write reply from YMB.",
+      "expected_cache_staging_path": "Expected a temporary cache file path from YMB.",
+      "skipped_cache_write_arg0": "Skipped saving cache entry: @ARG0@"
+    },
+    "notice": {
+      "expected_a_notice_acknowledgement": "Expected a notice reply from YMB."
+    },
+    "read_base_targets": {
+      "expected_base_target_payloads": "Expected vanilla base file data from YMB."
+    },
+    "read_binary_target": {
+      "expected_one_binary_payload": "Expected one binary file payload from YMB."
+    },
+    "read_owned": {
+      "expected_an_owned_file_payload": "Expected project file data from YMB."
+    },
+    "read_target": {
+      "host_omitted_a_requested_target": "YMB did not return a requested target file."
+    },
+    "read_targets_with_hashes": {
+      "expected_target_payloads": "Expected target file data from YMB.",
+      "fixture_is_not_utf_8": "Test fixture is not valid UTF-8 text.",
+      "use_a_text_fixture": "Use a UTF-8 text fixture here."
+    },
+    "resolve_owned": {
+      "expected_an_owned_file_path": "Expected a project file path from YMB."
+    },
+    "target_file": {
+      "expected_one_file_payload": "Expected one file payload from YMB.",
+      "input_payload_changed": "Input file changed mid-read."
+    },
+    "value": {
+      "correct_the_value_s_type_in_configuration": "Fix the value's type in your YAML config.",
+      "define_it_in_the_owning_mod_project": "Define it under variables in your mod or patch YAML.",
+      "missing_variable_name": "Missing variable `@NAME@`.",
+      "variable_name_e": "Variable `@NAME@`: @E@"
+    },
+    "write_cache_json": {
+      "rebuild_without_this_disposable_cache_entry": "Rebuild without this cache entry (or shrink what you cache)."
+    },
+    "write_owned": {
+      "expected_owned_file_write_result": "Expected a project file write reply from YMB."
+    },
+    "write": {
+      "cache_entry_exceeds_its_byte_budget": "Cache entry is bigger than its size budget."
+    }
+  },
+  "distribution": {
+    "archive": {
+      "extract_builder": {
+        "the_builder_archive_contains_files_outside_ymb": "This YMB ZIP has files outside its YMB/ folder.",
+        "the_builder_archive_must_contain_a_ymb": "This YMB ZIP is missing its YMB/ folder."
+      },
+      "extract": {
+        "archive_contains_too_many_entries": "ZIP has more files than the safety limit allows.",
+        "archive_exceeds_the_extraction_limit": "Unpacked ZIP exceeds the extraction size limit.",
+        "archive_file_directory_collision_relative": "ZIP has both a file and a folder named '@RELATIVE@'.",
+        "archive_length_mismatch_relative": "ZIP entry '@RELATIVE@' size does not match its header.",
+        "archive_size_overflow": "ZIP unpacked size overflowed.",
+        "extract_archives_into_an_empty_staging_folder": "Unpack ZIP archives into an empty temporary folder.",
+        "unsafe_or_duplicated_archive_entry_raw": "Unsafe or duplicate entry inside ZIP: @RAW@."
+      },
+      "zip_directory": {
+        "the_archive_must_be_outside_its_source": "Save the ZIP outside the folder you are zipping."
+      }
+    },
+    "builder": {
+      "build": {
+        "cargo_did_not_return_the_builder_executable": "Cargo finished without producing YMB.exe."
+      },
+      "imports": {
+        "executable_has_no_dos_header": "Executable is missing its Windows DOS header.",
+        "executable_has_no_pe_header": "Executable is missing its Windows executable header.",
+        "invalid_pe_import_address": "Executable has an invalid library import table.",
+        "invalid_pe_library_name": "Executable has an invalid DLL import name.",
+        "release_is_not_a_64_bit_pe": "Release binary is not a 64-bit Windows executable.",
+        "too_many_pe_imports": "Executable lists more DLL imports than expected.",
+        "truncated_pe_header": "Executable header is cut off.",
+        "truncated_pe_import": "Executable import table is cut off."
+      },
+      "stage": {
+        "unexpected_runtime_import_library": "Executable links against an unexpected external DLL: @LIBRARY@"
+      }
+    },
+    "files": {
+      "execute": {
+        "command_failed_arg0": "@PROGRAM@ failed (@STATUS@)."
+      },
+      "with_work": {
+        "work_cleanup_also_failed_cleanup": "Cleaning up temporary work folder also failed: @CLEANUP@"
+      }
+    },
+    "manifest": {
+      "manifest": {
+        "package_metadata_exceeds_the_16_mib_read": "Package manifest is larger than 16 MiB."
+      },
+      "verify_archive": {
+        "download_checksum_failed_arg0": "Checksum mismatch for @ARG0@ — the file may be incomplete or altered."
+      },
+      "verify_manifest": {
+        "invalid_or_aliased_manifest_path_name": "Invalid or duplicate path in package manifest: @NAME@.",
+        "package_checksum_failed_name": "Checksum mismatch for @NAME@.",
+        "package_manifest_has_no_files": "Package manifest lists zero files."
+      },
+      "verify_package": {
+        "the_package_contains_files_outside_its_checksum": "Package contains extra files not listed in its checksum manifest."
+      }
+    },
+    "mod": {
+      "error": {
+        "keep_your_existing_installation_and_recovery_files": "Leave your current installation and saved originals untouched, fix the issue above, and try again."
+      }
+    },
+    "notices": {
+      "notices_with_compiler": {
+        "arg0_has_no_bundled_license_text": "@ARG0@ has no bundled license text.",
+        "cargo_metadata_has_no_packages": "Cargo metadata returned zero packages.",
+        "qrcodegen_license_header_is_missing": "qrcodegen license header is missing.",
+        "qrcodegen_license_text_changed": "qrcodegen license text changed.",
+        "see_license_text": "See license text"
+      },
+      "templates": {
+        "file": "\n### @PATH@\n\n~~~text\n@TEXT@\n~~~\n",
+        "header": "# Third-party notices\n\nThis package includes the following dependencies and their license texts.\n",
+        "package": "\n## @NAME@ @VERSION@\n\nLicense: @LICENSE@\n\nSource: @SOURCE@\n",
+        "rust": "\n## Rust standard libraries\n\nBuilt with @VERSION@. See licenses/rust-standard-library.html for standard-library and bundled component notices.\n",
+        "source_license": "\n### src/lib.rs license header\n\n~~~text\n@HEADER@*/\n~~~\n"
+      }
+    },
+    "output": {
+      "with_dist": {
+        "another_build_or_release_is_preparing_this": "Another build or release is already writing to this dist/ folder."
+      }
+    }
+  },
+  "lib": {
+    "call": {
+      "unexpected_host_reply_or_request_id": "Generator got an unexpected reply from YMB."
+    },
+    "read_payload": {
+      "input_payload_has_changed_or_is_incomplete": "File data changed or was cut off while reading."
+    },
+    "read_text": {
+      "input_is_not_valid_utf_8": "File is not valid UTF-8 text.",
+      "use_the_binary_reader_for_binary_assets": "Use the binary file reader for non-text assets."
+    },
+    "write_created": {
+      "expected_a_staging_path": "Expected a temporary file path from YMB."
+    }
+  },
+  "protocol": {
+    "check_protocol": {
+      "plugin_protocol_version_is_unsupported_expected_arg1": "Generator uses protocol v@VERSION@, but this YMB expects v@ARG1@."
+    },
+    "protocol_error": {
+      "use_a_compatible_generator_executable_and_keep": "Rebuild the generator against this YMB SDK, and never print debug text to stdout (use stderr instead)."
+    },
+    "read_frame": {
+      "invalid_protocol_frame_length": "Corrupted message length on generator pipe."
+    },
+    "write_frame": {
+      "protocol_frame_exceeds_its_limit": "Generator message exceeds the protocol size limit."
+    }
+  },
+  "runtime": {
+    "run": {
+      "expected_a_host_handshake": "Generator did not receive a startup handshake from YMB.",
+      "expected_an_execution_request": "Generator expected a run request from YMB.",
+      "generator_panicked": "Generator crashed (panicked).",
+      "generator_returned_too_many_outputs": "Generator returned more files than allowed.",
+      "read_stderr_and_fix_the_failed_generator": "Check the error output above (or run with --verbose) to see where the generator panicked.",
+      "register_the_companion_test_in_the_generator": "Register that test name in the generator's main() entry point.",
+      "register_the_entry_in_the_generator_executable": "Register that generator entry name in main().",
+      "test_execution_has_no_test_id": "Test request is missing its test ID.",
+      "unknown_generator_entry_entry": "Generator does not have an entry named `@ENTRY@`.",
+      "unknown_test_entry_name": "Generator does not have a test named `@NAME@`."
+    }
+  },
+  "values": {
+    "boolean": {
+      "label_must_be_true_or_false": "@LABEL@ must be true or false."
+    },
+    "one_of": {
+      "choose_a_supported_value": "Pick one of the listed values.",
+      "label_must_be_one_of_arg1": "@LABEL@ must be one of: @ARG1@."
+    },
+    "positive_integer": {
+      "label_must_be_a_positive_integer_within": "@LABEL@ must be a positive whole number.",
+      "supply_a_whole_number_between_1_and": "Enter a whole number of 1 or higher."
+    },
+    "record": {
+      "label_must_be_an_object": "@LABEL@ must be a key-value section."
+    },
+    "string_array": {
+      "label_must_be_a_list": "@LABEL@ must be a list.",
+      "supply_a_list_of_strings": "Provide a YAML list of text values."
+    },
+    "string": {
+      "label_must_be_text": "@LABEL@ must be text."
+    }
+  }
+}
