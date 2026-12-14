@@ -1,0 +1,8 @@
+/config/dist/
+/config/.ymb/g/
+/config/.ymb/dist-stage/
+/config/.ymb/dist.previous/
+/config/.ymb/dist.lock
+/config/generator/Cargo.toml
+/config/generator/target/
+**/target/
