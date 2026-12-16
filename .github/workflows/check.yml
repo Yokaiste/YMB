@@ -1,0 +1,230 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [master, dev, "[0-9]*.[0-9]*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: windows-latest
+    outputs:
+      publish: ${{ steps.plan.outputs.publish }}
+      tag: ${{ steps.plan.outputs.tag }}
+      full-version: ${{ steps.plan.outputs.full-version }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+      make-latest: ${{ steps.plan.outputs.make-latest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Plan release
+        id: plan
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          function Parse-Ver([string]$raw) {
+            if ($raw -match '^(\d+)\.(\d+)(?:\.(\d+))?') {
+              return @([int]$Matches[1], [int]$Matches[2], $(if ($Matches[3]) { [int]$Matches[3] } else { 0 }))
+            }
+            return $null
+          }
+          function Read-CargoVerRaw([string]$text) {
+            if ($text -match '(?ms)^\[workspace\.package\].*?^\s*version\s*=\s*"([^"]+)"') {
+              return $Matches[1].Trim()
+            }
+            return $null
+          }
+          function Compare-Ver($a, $b) {
+            for ($i = 0; $i -lt 3; $i++) {
+              if ($a[$i] -ne $b[$i]) { return $a[$i].CompareTo($b[$i]) }
+            }
+            return 0
+          }
+          function Try-GhApi([string[]]$apiArgs) {
+            $prev = $PSNativeCommandUseErrorActionPreference
+            $PSNativeCommandUseErrorActionPreference = $false
+            try {
+              $out = & gh api @apiArgs 2>$null
+              if ($LASTEXITCODE -eq 0) { return ($out -join "`n") }
+              return $null
+            } finally {
+              $PSNativeCommandUseErrorActionPreference = $prev
+            }
+          }
+
+          $publish = $false
+          $prerelease = $false
+          $makeLatest = $false
+          $tag = ""
+          $fullVersion = Read-CargoVerRaw (Get-Content -LiteralPath Cargo.toml -Raw)
+          $cur = if ($fullVersion) { Parse-Ver $fullVersion } else { $null }
+
+          if ($env:GITHUB_EVENT_NAME -in @("push", "workflow_dispatch") -and $env:GITHUB_REF_TYPE -eq "branch") {
+            $branch = $env:GITHUB_REF_NAME
+            if ($branch -eq "master") {
+              if (-not $cur) { throw "Cannot parse [workspace.package].version from Cargo.toml" }
+              $publish = $true; $prerelease = $false; $makeLatest = $true
+              $tag = "$($cur[0]).$($cur[1])"
+            } elseif ($branch -eq "dev") {
+              if (-not $cur) { throw "Cannot parse [workspace.package].version from Cargo.toml" }
+              $publish = $true; $prerelease = $true; $makeLatest = $false
+              $tag = "$($cur[0]).$($cur[1])"
+            } elseif ($branch -match '^(\d+)\.(\d+)(?:\.(\d+))?$') {
+              $bVer = @([int]$Matches[1], [int]$Matches[2], $(if ($Matches[3]) { [int]$Matches[3] } else { 0 }))
+              $tag = "$($bVer[0]).$($bVer[1])"
+              if (-not $fullVersion) { $fullVersion = "$($bVer[0]).$($bVer[1]).$($bVer[2])" }
+              $publish = $true
+              $stable = $null
+              $b64 = Try-GhApi @("repos/$env:GITHUB_REPOSITORY/contents/Cargo.toml?ref=master", "--jq", ".content")
+              if ($b64) {
+                $raw = Read-CargoVerRaw ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($b64 -replace '\s', ''))))
+                if ($raw) { $stable = Parse-Ver $raw }
+              }
+              if (-not $stable) {
+                $relTag = Try-GhApi @("repos/$env:GITHUB_REPOSITORY/releases/latest", "--jq", ".tag_name")
+                if ($relTag) { $stable = Parse-Ver $relTag.Trim() }
+              }
+              if (-not $stable) { $stable = @(0, 0, 0) }
+              $cmp = Compare-Ver $stable $bVer
+              $prerelease = ($cmp -lt 0)
+              $makeLatest = (-not $prerelease) -and (($bVer[0] -gt $stable[0]) -or ($bVer[0] -eq $stable[0] -and $bVer[1] -ge $stable[1]))
+            }
+          }
+
+          @(
+            "publish=$($publish.ToString().ToLowerInvariant())"
+            "tag=$tag"
+            "full-version=$fullVersion"
+            "prerelease=$($prerelease.ToString().ToLowerInvariant())"
+            "make-latest=$($makeLatest.ToString().ToLowerInvariant())"
+          ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> .ymb/target"
+          cache-on-failure: true
+
+      - name: Check & test
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --all-targets --locked
+
+      - name: Package & verify release
+        if: steps.plan.outputs.publish == 'true'
+        run: cargo xtask release
+
+      - name: Upload release files
+        if: steps.plan.outputs.publish == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ymb-release
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          path: dist/
+
+  release:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ymb-release
+          path: dist
+
+      - name: Replace GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+          FULL_VERSION: ${{ needs.check.outputs.full-version }}
+          PRERELEASE: ${{ needs.check.outputs.prerelease }}
+          MAKE_LATEST: ${{ needs.check.outputs.make-latest }}
+        run: |
+          set -euo pipefail
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq ".[] | select(.tag_name == \"$TAG\") | .id")
+          for id in $ids; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" >/dev/null 2>&1 || true
+
+          TITLE=$(python3 - <<'PY'
+          import os
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          ver = os.environ["FULL_VERSION"]
+          pre = os.environ["PRERELEASE"] == "true"
+          url = f"https://github.com/{repo}"
+          title = f"YMB {ver} (Preview)" if pre else f"YMB {ver}"
+          parts = []
+          if pre:
+              parts.append(f"> [!NOTE]\n> Preview build from branch `{branch}` — subject to change before stable release.")
+          parts.append(f"**Yokaiste's Mod Builder `{ver}`** — portable WARNO mod builder (Windows x64).")
+          parts.append(
+              "### Quick Start\n"
+              "1. Extract **`YMB.zip`** into your WARNO mod folder (beside `GameData/` and `CommonData/`).\n"
+              "2. Double-click `YMB/YMB.exe` for the interactive menu, or run `.\\YMB.exe build` and `.\\YMB.exe sync --yes`.\n"
+              "3. Run `GenerateMod.bat` and enable your mod in WARNO's Mod Center."
+          )
+          parts.append(
+              "### Documentation & Community\n"
+              f"- [README]({url}/blob/{sha}/README.md) · [User Guide]({url}/blob/{sha}/docs/guide.md) · [Beginner Course]({url}/blob/{sha}/docs/learn/00-warno-basics.md)\n"
+              f"- [Configuration]({url}/blob/{sha}/docs/configuration.md) · [CLI & JSON]({url}/blob/{sha}/docs/cli-and-json.md) · [Rust Generators]({url}/blob/{sha}/docs/generators.md)\n"
+              f"- [Community Discord](https://discord.gg/33Sqn6dTjf) · [Changes]({url}/commits/{sha})"
+          )
+          parts.append(
+              "### License & Notices\n"
+              f"Licensed under [LICENSE]({url}/blob/{sha}/LICENSE) (see [NOTICE]({url}/blob/{sha}/NOTICE)). "
+              "Full third-party license notices (`THIRD_PARTY_NOTICES.md` and `licenses/rust-standard-library.html`) are bundled inside `YMB.zip`."
+          )
+          with open("notes.md", "w", encoding="utf-8", newline="\n") as f:
+              f.write("\n\n".join(parts) + "\n")
+          print(title)
+          PY
+          )
+
+          args=(release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md)
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          elif [ "$MAKE_LATEST" = "true" ]; then
+            args+=(--latest)
+          else
+            args+=(--latest=false)
+          fi
+          files=()
+          for f in dist/*; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No release files found in dist/" >&2
+            exit 1
+          fi
+          gh "${args[@]}" "${files[@]}"

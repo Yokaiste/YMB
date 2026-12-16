@@ -1,0 +1,23 @@
+# Your WARNO mod settings — full reference: YMB/docs/configuration.md
+configVersion: @CONFIG_VERSION@
+
+id: @ID@
+name: @NAME@
+version: @MOD_VERSION@
+description: @DESCRIPTION@
+
+# repository: https://github.com/YOUR_NAME/YOUR_REPO
+ymbVersion: @YMB_VERSION@
+
+enabled: true
+
+# Release settings — uncomment `repository` above and `release.url` below to enable Deploy-<Mod>.exe:
+# release:
+#   url: "${mod.repository}/releases/download/${majorMinor(mod.version)}/@PROJECT_ID@-config.zip"
+#   prereleaseUrl: "${mod.repository}/releases/download/1.1/@PROJECT_ID@-config.zip"
+#   include: [LICENSE, README.md]
+
+# Shared variables (use ${name} in patches & localisation). Keep tokens stable after sharing.
+variables:
+  titleToken: @TITLE@
+  detailToken: @DETAIL@

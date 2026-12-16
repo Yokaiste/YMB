@@ -1,0 +1,49 @@
+# Shared builder defaults. Uncomment only what you change.
+# Optional local overrides belong in .ymb/config.yaml and merge over this file.
+# All values below (except configVersion) support ${...} expressions.
+configVersion: 4
+
+# Relative paths start at the YMB folder, except baseSources, which starts at gameDir.
+# Absolute paths also work. Keep cacheDir inside .ymb/.
+# paths:
+#   gameDir: ..                      # WARNO mod folder containing GameData and CommonData.
+#   baseSources: [base, base.zip]    # Read-only fallback folders or ZIPs (searched after live originals). Use [] to disable.
+#   modsDir: mods                    # Editable mod projects.
+#   workDir: .ymb/build              # Previews and temporary execution files.
+#   cacheDir: .ymb/cache             # Disposable caches (must stay inside .ymb/).
+#   backupDir: .ymb/backups          # Saved vanilla originals; keep until recovery is complete.
+#   lockDir: .ymb/lock               # Prevents simultaneous commands.
+#   journalDir: .ymb/journal         # Rollback journal for interrupted operations.
+
+# Limits must be positive integers; null selects the automatic thread limit.
+# settings:
+#   workerThreads: null              # Available processors, bounded by work and memory.
+#   memoryBudgetMib: 512             # Worker budget and generator process limit.
+#   cache:
+#     maxEntries: 512                # Total cached results.
+#     maxBytes: 1073741824           # Total cache size in bytes (1 GiB).
+#   generator:
+#     timeoutSeconds: 120            # Deadline for each generator or test.
+#     cacheMaxEntries: 4             # Cached results per generator namespace.
+#     cacheMaxBytes: 268435456       # Cached bytes per namespace (256 MiB).
+#   merge:
+#     maxDiffWork: 50000000          # Maximum changed-line comparisons.
+#     maxSideBytes: 4000000          # Changed text allowed on each merge side.
+#     maxCombinedBytes: 6000000      # Total changed text allowed in a merge.
+
+# Per-project overrides, keyed by the id in mod.yaml.
+# mods: {}
+#   my_mod:
+#     enabled: null                  # null keeps the project's enabled setting.
+#     priority: null                 # Override build order when layering mods.
+#     allowLayering: null            # Allow editing files already modified by earlier mods.
+#     allowUnsupportedYmb: null      # Exact YMB version accepted outside ymbVersion.
+#     ignoreUnknownPatches: false    # Warn and keep stale patch overrides instead of failing.
+#     patches:
+#       my_patch:
+#         enabled: null
+#         variables: {}
+#     variables: {}
+
+# Shared variable overrides (objects merge; lists replace).
+# variables: {}

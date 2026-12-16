@@ -1,0 +1,41 @@
+[package]
+name = "ymb"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[lib]
+name = "ymb"
+path = "src/lib.rs"
+
+[[bin]]
+name = "YMB"
+path = "src/main.rs"
+
+[[test]]
+name = "plugin_rpc"
+harness = false
+
+[dependencies]
+clap.workspace = true
+crossterm.workspace = true
+pathdiff.workspace = true
+saphyr.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+strsim.workspace = true
+tempfile.workspace = true
+toml.workspace = true
+unicode-width.workspace = true
+ymb-sdk = { path = "../sdk" }
+zip.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_Console", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[lints]
+workspace = true

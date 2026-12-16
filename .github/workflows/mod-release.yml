@@ -1,0 +1,379 @@
+name: Mod CI & Release
+
+on:
+  workflow_call:
+    inputs:
+      mod-name:
+        description: Folder & release name for this mod (e.g. WTO, YSM)
+        required: true
+        type: string
+      ymb-version:
+        description: YMB release tag to download (default latest)
+        required: false
+        default: latest
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
+jobs:
+  package:
+    runs-on: windows-latest
+    outputs:
+      publish: ${{ steps.ymb.outputs.publish }}
+      tag: ${{ steps.ymb.outputs.tag }}
+      full-version: ${{ steps.ymb.outputs.full-version }}
+      prerelease: ${{ steps.ymb.outputs.prerelease }}
+      make-latest: ${{ steps.ymb.outputs.make-latest }}
+      mod-title: ${{ steps.ymb.outputs.mod-title }}
+      mod-desc: ${{ steps.ymb.outputs.mod-desc }}
+      mod-ymb-version: ${{ steps.ymb.outputs.mod-ymb-version }}
+      has-guide: ${{ steps.ymb.outputs.has-guide }}
+      has-license: ${{ steps.ymb.outputs.has-license }}
+      has-notice: ${{ steps.ymb.outputs.has-notice }}
+      has-deploy: ${{ steps.pkg.outputs.has-deploy }}
+    env:
+      MOD_NAME: ${{ inputs.mod-name }}
+      YMB_TAG: ${{ inputs.ymb-version }}
+      CARGO_TARGET_DIR: ${{ github.workspace }}/work/YMB/.ymb/target
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: work/YMB/mods/${{ inputs.mod-name }}
+          persist-credentials: false
+
+      - name: Plan release, setup YMB & discover generators
+        id: ymb
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          foreach ($name in @($env:MOD_NAME, $env:YMB_TAG)) {
+            if ($name -notmatch '^[A-Za-z0-9_-][A-Za-z0-9._+-]*$') { throw "Invalid name or tag: $name" }
+          }
+
+          function Parse-Ver([string]$raw) {
+            if ($raw -match '^(\d+)\.(\d+)(?:\.(\d+))?') {
+              return @([int]$Matches[1], [int]$Matches[2], $(if ($Matches[3]) { [int]$Matches[3] } else { 0 }))
+            }
+            return $null
+          }
+          function Read-YamlScalar([string]$text, [string]$key) {
+            if ($text -match "(?m)^${key}:\s*([^\r\n#]+)") {
+              return $Matches[1].Trim().Trim('"', "'")
+            }
+            return ""
+          }
+          function Read-ModVerRaw([string]$text) {
+            $v = Read-YamlScalar $text "version"
+            if ($v) { return $v }
+            return $null
+          }
+          function Compare-Ver($a, $b) {
+            for ($i = 0; $i -lt 3; $i++) {
+              if ($a[$i] -ne $b[$i]) { return $a[$i].CompareTo($b[$i]) }
+            }
+            return 0
+          }
+          function Try-GhApi([string[]]$apiArgs) {
+            $prev = $PSNativeCommandUseErrorActionPreference
+            $PSNativeCommandUseErrorActionPreference = $false
+            try {
+              $out = & gh api @apiArgs 2>$null
+              if ($LASTEXITCODE -eq 0) { return ($out -join "`n") }
+              return $null
+            } finally {
+              $PSNativeCommandUseErrorActionPreference = $prev
+            }
+          }
+
+          $ymbEndpoint = if ($env:YMB_TAG -eq "latest") {
+            "repos/Yokaiste/YMB/releases/latest"
+          } else {
+            "repos/Yokaiste/YMB/releases/tags/$env:YMB_TAG"
+          }
+          $ymbRel = gh api $ymbEndpoint | ConvertFrom-Json
+          $ymbAsset = $ymbRel.assets | Where-Object { $_.name -ieq "YMB.zip" } | Select-Object -First 1
+          if (-not $ymbAsset) { throw "YMB.zip asset not found in Yokaiste/YMB release ($env:YMB_TAG)" }
+          curl.exe --fail --silent --show-error --location --retry 2 --output work/YMB.zip $ymbAsset.browser_download_url
+          $actual = (Get-FileHash -LiteralPath work/YMB.zip -Algorithm SHA256).Hash
+          if ($ymbAsset.digest -and $ymbAsset.digest -match '^sha256:([0-9a-fA-F]{64})$') {
+            if ($actual -ine $Matches[1]) { throw "YMB.zip checksum mismatch" }
+          }
+          Expand-Archive -Path work/YMB.zip -DestinationPath work/YMB -Force
+
+          $modRoot = "work/YMB/mods/$env:MOD_NAME"
+          $modYaml = "$modRoot/config/mod.yaml"
+          $modText = Get-Content -LiteralPath $modYaml -Raw
+
+          $listReport = work/YMB/YMB.exe list --mod $env:MOD_NAME --json | ConvertFrom-Json
+          $modEntry = $listReport.data.projects | Where-Object { $_.id -ieq $env:MOD_NAME } | Select-Object -First 1
+          if (-not $modEntry) { $modEntry = $listReport.data.projects | Where-Object { $_.selected } | Select-Object -First 1 }
+          if (-not $modEntry) { $modEntry = $listReport.data.projects | Select-Object -First 1 }
+
+          $fullVersion = if ($modEntry -and $modEntry.version) { "$($modEntry.version)" } else { Read-ModVerRaw $modText }
+          $fullVersion = if ($fullVersion) { ($fullVersion -replace '[\r\n]+', ' ').Trim() } else { "" }
+          $cur = if ($fullVersion) { Parse-Ver $fullVersion } else { $null }
+          $modTitle = if ($modEntry -and $modEntry.name) { "$($modEntry.name)" } else { Read-YamlScalar $modText "name" }
+          $modTitle = ($modTitle -replace '[\r\n]+', ' ').Trim()
+          if (-not $modTitle) { $modTitle = $env:MOD_NAME }
+          $modDesc = if ($modEntry -and $modEntry.description) { "$($modEntry.description)" } else { Read-YamlScalar $modText "description" }
+          $modDesc = ($modDesc -replace '[\r\n]+', ' ').Trim()
+          $modYmbVersion = if ($modEntry -and $modEntry.ymbVersion) { "$($modEntry.ymbVersion)" } else { Read-YamlScalar $modText "ymbVersion" }
+          $modYmbVersion = ($modYmbVersion -replace '[\r\n]+', ' ').Trim()
+
+          $publish = $false
+          $prerelease = $false
+          $makeLatest = $false
+          $tag = ""
+
+          if ($env:GITHUB_EVENT_NAME -in @("push", "workflow_dispatch") -and $env:GITHUB_REF_TYPE -eq "branch") {
+            $branch = $env:GITHUB_REF_NAME
+            if ($branch -eq "master") {
+              if (-not $cur) { throw "Cannot parse version from $modYaml" }
+              $publish = $true; $prerelease = $false; $makeLatest = $true
+              $tag = "$($cur[0]).$($cur[1])"
+            } elseif ($branch -eq "dev") {
+              if (-not $cur) { throw "Cannot parse version from $modYaml" }
+              $publish = $true; $prerelease = $true; $makeLatest = $false
+              $tag = "$($cur[0]).$($cur[1])"
+            } elseif ($branch -match '^(\d+)\.(\d+)(?:\.(\d+))?$') {
+              $bVer = @([int]$Matches[1], [int]$Matches[2], $(if ($Matches[3]) { [int]$Matches[3] } else { 0 }))
+              $tag = "$($bVer[0]).$($bVer[1])"
+              if (-not $fullVersion) { $fullVersion = "$($bVer[0]).$($bVer[1]).$($bVer[2])" }
+              $publish = $true
+              $stable = $null
+              $b64 = Try-GhApi @("repos/$env:GITHUB_REPOSITORY/contents/config/mod.yaml?ref=master", "--jq", ".content")
+              if ($b64) {
+                $raw = Read-ModVerRaw ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($b64 -replace '\s', ''))))
+                if ($raw) { $stable = Parse-Ver $raw }
+              }
+              if (-not $stable) {
+                $relTag = Try-GhApi @("repos/$env:GITHUB_REPOSITORY/releases/latest", "--jq", ".tag_name")
+                if ($relTag) { $stable = Parse-Ver $relTag.Trim() }
+              }
+              if (-not $stable) { $stable = @(0, 0, 0) }
+              $cmp = Compare-Ver $stable $bVer
+              $prerelease = ($cmp -lt 0)
+              $makeLatest = (-not $prerelease) -and (($bVer[0] -gt $stable[0]) -or ($bVer[0] -eq $stable[0] -and $bVer[1] -ge $stable[1]))
+            }
+          }
+
+          $report = work/YMB/YMB.exe generators --mod $env:MOD_NAME --json | ConvertFrom-Json
+          $wsRoot = (Resolve-Path ".").Path
+          $targetDir = Join-Path (Resolve-Path "work/YMB").Path ".ymb\target"
+          $manifests = @()
+          $workspaces = @()
+          foreach ($g in $report.data.generators) {
+            $manifests += $g.manifest
+            $wsDir = Split-Path -Parent $g.manifest
+            $relWs = ([IO.Path]::GetRelativePath($wsRoot, $wsDir)) -replace '\\', '/'
+            $relTarget = ([IO.Path]::GetRelativePath($wsDir, $targetDir)) -replace '\\', '/'
+            $workspaces += "$relWs -> $relTarget"
+          }
+
+          @(
+            "publish=$($publish.ToString().ToLowerInvariant())"
+            "tag=$tag"
+            "full-version=$fullVersion"
+            "prerelease=$($prerelease.ToString().ToLowerInvariant())"
+            "make-latest=$($makeLatest.ToString().ToLowerInvariant())"
+            "mod-title=$modTitle"
+            "mod-desc=$modDesc"
+            "mod-ymb-version=$modYmbVersion"
+            "has-guide=$((Test-Path "$modRoot/GUIDE.md").ToString().ToLowerInvariant())"
+            "has-license=$((Test-Path "$modRoot/LICENSE").ToString().ToLowerInvariant())"
+            "has-notice=$((Test-Path "$modRoot/NOTICE").ToString().ToLowerInvariant())"
+            "has-generators=$(($manifests.Count -gt 0).ToString().ToLowerInvariant())"
+            "ymb-sha=$($actual.Substring(0, 12))"
+          ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+          if ($manifests.Count -gt 0) {
+            "manifests<<EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            ($manifests -join "`n") | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "cache-workspaces<<EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            ($workspaces -join "`n") | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          }
+
+      - uses: dtolnay/rust-toolchain@1.100.1
+        if: steps.ymb.outputs.has-generators == 'true'
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.ymb.outputs.has-generators == 'true'
+        with:
+          workspaces: ${{ steps.ymb.outputs.cache-workspaces }}
+          key: ${{ inputs.mod-name }}-${{ steps.ymb.outputs.ymb-sha }}
+          cache-on-failure: true
+
+      - name: Check Rust generators
+        if: steps.ymb.outputs.has-generators == 'true'
+        shell: pwsh
+        env:
+          MANIFESTS: ${{ steps.ymb.outputs.manifests }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          foreach ($manifest in ($env:MANIFESTS -split "`r?`n" | Where-Object { $_.Trim() })) {
+            cargo fmt --manifest-path $manifest --check
+            cargo clippy --manifest-path $manifest --all-targets --locked -- -D warnings
+            cargo test --manifest-path $manifest --all-targets --locked
+          }
+
+      - name: Validate or package release
+        id: pkg
+        shell: pwsh
+        env:
+          SHOULD_PUBLISH: ${{ steps.ymb.outputs.publish }}
+          IS_PRE: ${{ steps.ymb.outputs.prerelease }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($env:SHOULD_PUBLISH -eq "true") {
+            $flags = @("release", "--mod", $env:MOD_NAME, "--fetch-deps", "--yes")
+            if ($env:IS_PRE -eq "true") { $flags += "--prerelease" }
+            work/YMB/YMB.exe @flags
+            $hasDeploy = Test-Path "work/YMB/mods/$env:MOD_NAME/config/dist/Deploy-$env:MOD_NAME.exe"
+            "has-deploy=$($hasDeploy.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          } else {
+            work/YMB/YMB.exe release --mod $env:MOD_NAME --dry-run --yes
+            "has-deploy=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          }
+
+      - name: Upload release files
+        if: steps.ymb.outputs.publish == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.mod-name }}-release
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          path: work/YMB/mods/${{ inputs.mod-name }}/config/dist/
+
+  publish:
+    needs: package
+    if: needs.package.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.mod-name }}-release
+          path: dist
+
+      - name: Replace GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD_NAME: ${{ inputs.mod-name }}
+          TAG: ${{ needs.package.outputs.tag }}
+          FULL_VERSION: ${{ needs.package.outputs.full-version }}
+          PRERELEASE: ${{ needs.package.outputs.prerelease }}
+          MAKE_LATEST: ${{ needs.package.outputs.make-latest }}
+          MOD_TITLE: ${{ needs.package.outputs.mod-title }}
+          MOD_DESC: ${{ needs.package.outputs.mod-desc }}
+          MOD_YMB_VERSION: ${{ needs.package.outputs.mod-ymb-version }}
+          HAS_GUIDE: ${{ needs.package.outputs.has-guide }}
+          HAS_LICENSE: ${{ needs.package.outputs.has-license }}
+          HAS_NOTICE: ${{ needs.package.outputs.has-notice }}
+          HAS_DEPLOY: ${{ needs.package.outputs.has-deploy }}
+        run: |
+          set -euo pipefail
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq ".[] | select(.tag_name == \"$TAG\") | .id")
+          for id in $ids; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" >/dev/null 2>&1 || true
+
+          TITLE=$(python3 - <<'PY'
+          import os
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          mod = os.environ["MOD_NAME"]
+          ver = os.environ["FULL_VERSION"]
+          pre = os.environ["PRERELEASE"] == "true"
+          mod_title = os.environ.get("MOD_TITLE") or mod
+          mod_desc = os.environ.get("MOD_DESC", "").strip()
+          mod_ymb_ver = os.environ.get("MOD_YMB_VERSION", "").strip()
+          has_guide = os.environ.get("HAS_GUIDE") == "true"
+          has_license = os.environ.get("HAS_LICENSE") == "true"
+          has_notice = os.environ.get("HAS_NOTICE") == "true"
+          has_deploy = os.environ.get("HAS_DEPLOY") == "true"
+          url = f"https://github.com/{repo}"
+          title = f"{mod} {ver} (Preview)" if pre else f"{mod} {ver}"
+
+          parts = []
+          if pre:
+              parts.append(f"> [!NOTE]\n> Preview build from branch `{branch}` — subject to change before stable release.")
+          header = f"**{mod_title} `{ver}`**" + (f" — {mod_desc}" if mod_desc else "")
+          if mod_ymb_ver:
+              header += f"\n\nRequires **YMB `{mod_ymb_ver}`** (Windows x64)."
+          parts.append(header)
+
+          if has_deploy:
+              parts.append(
+                  f"### Quick Install (`Deploy-{mod}.exe`)\n"
+                  "1. Create a fresh mod folder in WARNO's `Mods/` directory with `.\\CreateNewMod.bat MyMod`.\n"
+                  f"2. Drop **`Deploy-{mod}.exe`** inside `MyMod/` (beside `GameData/` and `GenerateMod.bat`) and run it.\n"
+                  "3. Run `GenerateMod.bat` and enable **MyMod** in WARNO's Mod Center.\n\n"
+                  f"*Updating? Run `.\\Deploy-{mod}.exe --keep-data` to keep your local config and data. "
+                  f"Manual setup: extract **`{mod}-config.zip`** into `YMB/mods/{mod}/`.*"
+              )
+          else:
+              parts.append(
+                  f"### Quick Install (`{mod}-config.zip`)\n"
+                  f"1. Extract **`{mod}-config.zip`** into `YMB/mods/{mod}/` inside your WARNO mod folder.\n"
+                  "2. Run `YMB/YMB.exe` (or `.\\YMB.exe sync --yes`), then run `GenerateMod.bat`.\n"
+                  "3. Enable your mod in WARNO's Mod Center."
+              )
+
+          docs = [f"[README]({url}/blob/{sha}/README.md)"]
+          if has_guide:
+              docs.append(f"[Customization Guide]({url}/blob/{sha}/GUIDE.md)")
+          docs.append("[YMB Docs](https://github.com/Yokaiste/YMB/blob/master/docs/README.md)")
+          docs.append(f"[Changes]({url}/commits/{sha})")
+          parts.append("### Documentation\n- " + " · ".join(docs))
+
+          lics = []
+          if has_license:
+              lics.append(f"[LICENSE]({url}/blob/{sha}/LICENSE)")
+          if has_notice:
+              lics.append(f"[NOTICE]({url}/blob/{sha}/NOTICE)")
+          lic_prefix = f"Distributed under {' and '.join(lics)}. " if lics else ""
+          parts.append(
+              "### License & Notices\n"
+              f"{lic_prefix}Third-party notices (`THIRD_PARTY_NOTICES.md`) are included inside `{mod}-config.zip`."
+          )
+
+          with open("notes.md", "w", encoding="utf-8", newline="\n") as f:
+              f.write("\n\n".join(parts) + "\n")
+          print(title)
+          PY
+          )
+
+          args=(release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md)
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          elif [ "$MAKE_LATEST" = "true" ]; then
+            args+=(--latest)
+          else
+            args+=(--latest=false)
+          fi
+          files=()
+          for f in dist/*; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No release files found in dist/" >&2
+            exit 1
+          fi
+          gh "${args[@]}" "${files[@]}"
